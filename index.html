@@ -138,9 +138,11 @@ h3{font-size:14.5px;font-weight:600;margin:0 0 6px}
 .heard{margin-top:12px;padding:12px;border-radius:12px;background:var(--bg2)}
 .heard .hit{color:var(--green-d)}.heard .miss{color:var(--rust);text-decoration:underline;text-decoration-style:dotted}
 .score{font-weight:700;font-size:18px}.score.good{color:var(--green-d)}.score.ok{color:var(--gold)}.score.low{color:var(--rust)}
+.helpbox{margin-bottom:14px;background:var(--gold2);border-color:transparent}.helpbox ol{margin:10px 0 8px;padding-left:20px;font-size:13.5px;line-height:1.75}
+.flash{transition:transform .15s,background .15s}
 .flash hr{width:60px;border:0;border-top:1px solid var(--line);margin:18px auto 4px}
 .grades{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
-.grade{border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:11px 4px;font-size:14px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:1px;transition:transform .1s}
+.grade{border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:11px 2px;font-size:13px;white-space:nowrap;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:1px;transition:transform .1s}
 .grade:active{transform:scale(.96)}
 .grade small{font-size:11px;font-weight:400;color:var(--muted)}
 .grade.g0{color:var(--rust);background:var(--rust2);border-color:transparent}
@@ -202,7 +204,7 @@ h1{font-size:27px}
   </nav>
   <div class="nav-label">系統</div>
   <nav class="nav"><button data-page="settings"><span class="ico">⚙</span>設定與備份</button></nav>
-  <div class="side-bottom"><div id="syncLabel">● 僅儲存於此裝置</div><div style="margin-top:6px">Version 2.6 · Japanese first</div></div>
+  <div class="side-bottom"><div id="syncLabel">● 僅儲存於此裝置</div><div style="margin-top:6px">Version 2.7 · Japanese first</div></div>
 </aside>
 
 <main class="main">
@@ -295,7 +297,7 @@ h1{font-size:27px}
         <div class="notice" style="margin:14px 0" id="deckInfo"></div>
         <div class="row wrap"><button class="btn soft small" onclick="importLevel('N5')">匯入 N5 單字</button><button class="btn soft small" onclick="importLevel('N4')">匯入 N4 單字</button><button class="btn soft small" onclick="importStarter()">匯入旅行會話句</button></div>
       </div>
-      <div class="card"><h2>🔊 發音測試</h2><div class="sub">沒聲音時按這裡，畫面會顯示診斷結果。</div><button class="btn soft small" style="margin-top:12px" onclick="testSpeech()">測試發音：こんにちは</button><div class="notice" id="speechDiag" style="margin-top:12px;display:none"></div><div class="sub" style="margin-top:10px">App 版本：<b>2.6</b></div>
+      <div class="card"><h2>🔊 發音測試</h2><div class="sub">沒聲音時按這裡，畫面會顯示診斷結果。</div><button class="btn soft small" style="margin-top:12px" onclick="testSpeech()">測試發音：こんにちは</button><div class="notice" id="speechDiag" style="margin-top:12px;display:none"></div><div class="sub" style="margin-top:10px">App 版本：<b>2.7</b></div>
       </div>
       <div class="card"><h2>📱 加到手機主畫面</h2><div class="sub">放上 GitHub Pages 後，從主畫面一點就進複習。</div>
         <div class="notice" style="margin-top:14px"><b>iPhone（Safari）</b>：打開「今日複習」頁 → 分享 → 加入主畫面<br><b>Android（Chrome）</b>：打開「今日複習」頁 → ⋮ → 加到主畫面<br>從複習頁加入，圖示會直接開到複習畫面。</div>
@@ -408,18 +410,29 @@ function schedule(c,g){let i=c.interval||0,e=c.ease||2.5,ni;
   else if(g===2){ni=Math.max(i+1,Math.round(i*e))}
   else{ni=Math.max(i+2,Math.round(i*e*1.3));e+=.15}
   return {interval:Math.min(ni,365),ease:e}}
-function ivLabel(n){return n===0?'<1天':n<30?n+'天':n<365?Math.round(n/30)+'個月':'1年'}
+function ivLabel(n){return n===0?'等一下再考':n===1?'明天再見':n<30?n+' 天後':n<365?Math.round(n/30)+' 個月後':'1 年後'}
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function buildQueue(){let t=today();let due=shuffle(db.cards.filter(c=>isDue(c,t)).map(c=>c.id));let fresh=db.cards.filter(isNew).slice(0,newLeft()).map(c=>c.id);return due.concat(fresh)}
 function enterReview(){if(rqDate!==today()||!rq.length){rq=buildQueue();rqDate=today();sessionDone=0;sessionTotal=rq.length;revealed=false}renderReview()}
+function helpBox(){return `<div class="card helpbox"><div class="row between"><h3 style="margin:0">怎麼複習？4 個步驟</h3><button class="close" onclick="hideHelp()">×</button></div>
+<ol><li><b>看題目</b>：單字卡看日文想意思；會話卡看中文，<b>開口說日文</b>。</li><li><b>點卡片翻面</b>，對答案、聽 🔊 發音。</li><li><b>誠實評分</b>：想不起來按「忘記了」，想很久按「有點卡」，順利想到按「記得」，秒答按「太簡單」。</li><li>App 會自動決定<b>下次什麼時候再考</b>：越熟的隔越久，不用自己記。</li></ol>
+<div class="sub">小技巧：翻面後可以直接<b>向右滑＝記得、向左滑＝忘記了</b>；按錯了可以按「↶ 復原」。</div><button class="btn primary small" style="margin-top:10px" onclick="hideHelp()">我知道了</button></div>`}
+function showHelp(){db.settings.seenHelp=false;save();renderReview();window.scrollTo({top:0,behavior:'smooth'})}
+function hideHelp(){db.settings.seenHelp=true;save();renderReview()}
+/* 手勢：翻面後左右滑動評分 */
+(function(){let sx=0,sy=0,el=null;document.addEventListener('touchstart',e=>{el=e.target.closest&&e.target.closest('.flash');if(!el)return;sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchmove',e=>{if(!el||!revealed)return;let dx=e.touches[0].clientX-sx;if(Math.abs(dx)>10){el.style.transform=`translateX(${dx*.4}px) rotate(${dx*.02}deg)`;el.style.background=dx>0?'var(--green2)':'var(--rust2)'}},{passive:true});
+document.addEventListener('touchend',e=>{if(!el)return;let dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;let t=el;el=null;t.style.transform='';t.style.background='';if(!revealed||Math.abs(dx)<80||Math.abs(dy)>Math.abs(dx))return;answer(dx>0?2:0)},{passive:true})})();
 function curCard(){while(rq.length){let c=db.cards.find(x=>x.id===rq[0]);if(c)return c;rq.shift()}return null}
 function sayText(c){return String(c.reading||c.front).split(/[;(（]/)[0].replace(/[～〜]/g,'').trim()}
 function reveal(){if(revealed)return;revealed=true;renderReview();let c=curCard();if(c&&(c.source==='句型'||db.settings.autoSpeak))speak(sayText(c))}
-function answer(g){let c=curCard();if(!c||!revealed)return;let t=today(),wasNew=!c.seen,s=schedule(c,g);c.seen=true;c.ease=s.ease;
+let lastUndo=null;
+function undo(){if(!lastUndo)return;let u=lastUndo,i=db.cards.findIndex(x=>x.id===u.card.id);if(i>=0)db.cards[i]=u.card;rq=u.rq;sessionDone=u.done;db.activity[u.day]=u.act;lastUndo=null;revealed=true;heard=null;save();renderReview();updateBadges();toast('已復原上一張')}
+function answer(g){let c=curCard();if(!c||!revealed)return;let t=today();lastUndo={card:JSON.parse(JSON.stringify(c)),rq:rq.slice(),done:sessionDone,day:t,act:{...act(t)}};let wasNew=!c.seen,s=schedule(c,g);c.seen=true;c.ease=s.ease;
   if(g===0){if(!wasNew)c.lapses=(c.lapses||0)+1;c.interval=0;c.due=t;rq.shift();rq.splice(Math.min(rq.length,3+Math.floor(Math.random()*3)),0,c.id)}
   else{c.interval=s.interval;c.reps=(c.reps||0)+1;c.due=addDays(t,s.interval);rq.shift();sessionDone++}
   let a=act(t);a.reviews++;if(wasNew)a.newSeen++;
-  revealed=false;heard=null;save();renderReview();updateBadges()}
+  revealed=false;heard=null;save();renderReview();updateBadges();toast(g===0?'沒關係，等一下會再考一次':(g===1?'有點卡，':g===3?'太簡單！':'記得！')+ivLabel(s.interval))}
 function moreNew(n=5){let ids=db.cards.filter(c=>isNew(c)&&!rq.includes(c.id)).slice(0,n).map(c=>c.id);if(!ids.length){toast('沒有新卡了，先到設定匯入單字');return}rq.push(...ids);sessionTotal+=ids.length;act().newSeen=Math.max(0,(act().newSeen||0)-ids.length);save();renderReview()}
 let JA_VOICE=null,VOICE_WARNED=false;
 function loadVoices(){try{let vs=speechSynthesis.getVoices();JA_VOICE=vs.find(v=>/^ja/i.test(v.lang)&&/Kyoko|O-ren|Otoya|Hattori/i.test(v.name))||vs.find(v=>/^ja/i.test(v.lang))||null}catch(e){}}
@@ -460,9 +473,9 @@ function renderReview(){let el=document.getElementById('reviewArea');if(!curCard
   let say=esc(String(c.reading||c.front).split(/[;(（]/)[0].replace(/[～〜]/g,'').trim()).replace(/'/g,'');
   let talk=c.source==='句型';
   let back=talk?(revealed?`<hr><div class="word talk-ja">${esc(c.front)}</div>${c.reading?`<div class="reading">${esc(c.reading)}</div>`:''}${c.example?`<div class="example">💬 ${esc(c.example)}</div>`:''}`:`<div class="hint">🗣 先開口用日文說出來，再點卡片看答案</div>`):revealed?`<hr>${c.reading?`<div class="reading">${esc(c.reading)}</div>`:''}<div class="meaning">${esc(c.meaning)}</div>${c.example?`<div class="example">${esc(c.example)}</div>`:''}${c.en?`<div class="example" style="font-size:12px">EN：${esc(c.en)}</div>`:''}`:`<div class="hint">點卡片或按「顯示答案」</div>`;
-  let btns=revealed?`<div class="grades">${[['忘記',0],['困難',1],['記得',2],['簡單',3]].map(([l,g])=>`<button class="grade g${g}" onclick="answer(${g})">${l}<small>${ivLabel(schedule(c,g).interval)}</small></button>`).join('')}</div>`:`<button class="btn primary big reveal-btn" onclick="reveal()">顯示答案</button>`;
-  el.innerHTML=`<div class="rv-top"><div class="counts"><span class="c-new">新卡 <b>${nNew}</b></span><span class="c-due">複習 <b>${nDue}</b></span></div><span>${sessionDone} / ${sessionTotal}</span></div><div class="progress" style="margin-top:0"><span style="width:${pct}%"></span></div>
-  <div class="card flash" onclick="reveal()"><span class="pill ${c.source==='N5'?'gold':c.source==='N4'?'blue':'green'} src">${isNew(c)?'NEW · ':''}${c.source==='句型'?'會話 · 說說看':esc(c.source||'')}</span>${!talk||revealed?`<button class="say" onclick="event.stopPropagation();speak('${say}')" aria-label="發音">🔊</button>`:''}${talk?`<div class="talk-zh">${esc(c.meaning)}</div>${c.context?`<div style="margin-top:8px"><span class="pill">${esc(c.context)}</span></div>`:''}`:`<div class="word">${esc(c.front)}</div>`}${back}</div>${btns}${talk?speechPanel(c):''}<div class="kbd">鍵盤：空白鍵顯示答案 · 1 忘記 · 2 困難 · 3 記得 · 4 簡單</div>`;}
+  let btns=revealed?`<div class="grades">${[['😵 忘記了',0],['😅 有點卡',1],['🙂 記得',2],['😎 太簡單',3]].map(([l,g])=>`<button class="grade g${g}" onclick="answer(${g})">${l}<small>${ivLabel(schedule(c,g).interval)}</small></button>`).join('')}</div>`:`<button class="btn primary big reveal-btn" onclick="reveal()">顯示答案</button>`;
+  el.innerHTML=`${db.settings.seenHelp?'':helpBox()}<div class="rv-top"><div class="counts"><span>今天還剩 <b style="color:var(--ink);font-size:15px">${rq.length}</b> 張</span><span class="c-new">新 ${nNew}</span><span class="c-due">複習 ${nDue}</span></div><span>${lastUndo&&!revealed?'<button class="btn small ghost" style="padding:2px 6px" onclick="undo()">↶ 復原</button>':''}<button class="btn small ghost" style="padding:2px 6px" onclick="showHelp()" aria-label="說明">？</button></span></div><div class="progress" style="margin-top:0"><span style="width:${pct}%"></span></div>
+  <div class="card flash" onclick="reveal()"><span class="pill ${c.source==='N5'?'gold':c.source==='N4'?'blue':'green'} src">${isNew(c)?'NEW · ':''}${c.source==='句型'?'會話 · 說說看':esc(c.source||'')}</span>${!talk||revealed?`<button class="say" onclick="event.stopPropagation();speak('${say}')" aria-label="發音">🔊</button>`:''}${talk?`<div class="talk-zh">${esc(c.meaning)}</div>${c.context?`<div style="margin-top:8px"><span class="pill">${esc(c.context)}</span></div>`:''}`:`<div class="word">${esc(c.front)}</div>`}${back}</div>${btns}${talk?speechPanel(c):''}<div class="kbd">手機：翻面後向右滑＝記得、向左滑＝忘記了 · 鍵盤：空白鍵顯示答案 · 1 忘記 · 2 困難 · 3 記得 · 4 簡單</div>`;}
 document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(!document.getElementById('page-review').classList.contains('active')||document.getElementById('modal').classList.contains('open'))return;if(e.code==='Space'){e.preventDefault();reveal()}else if(['1','2','3','4'].includes(e.key))answer(+e.key-1)});
 function logReview(){let n=act().reviews||0;openModal('daily',null,{method:'單字複習',minutes:Math.max(5,Math.round(n*.25)),topic:'單字複習',content:`今日複習 ${n} 次作答`})}
 
