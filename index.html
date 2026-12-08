@@ -343,9 +343,14 @@ with check (auth.uid() = user_id);
 
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="modalbox"><div class="modalhead"><h2 id="modalTitle">新增紀錄</h2><button class="close" onclick="closeModal()">×</button></div><form id="recordForm" onsubmit="saveRecord(event)"><div id="formFields"></div><div class="actions"><button type="button" class="btn" onclick="closeModal()">取消</button><button class="btn primary" type="submit">儲存</button></div></form></div></div>
 <div class="toast" id="toast"></div>
+<div id="previewWarn" hidden style="position:fixed;top:0;left:0;right:0;z-index:60;background:var(--gold2);color:var(--ink);font-size:12.5px;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;text-align:center;border-bottom:1px solid var(--line)">⚠️ 目前是「預覽模式」，可以操作，但關掉後資料不會保存。請用 Safari／Chrome 開啟，或放到 GitHub Pages。<button class="btn small ghost" onclick="this.parentElement.hidden=true">✕</button></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const KEY='mll_v1_data', CFG='mll_v1_cloud';
+/* 安全儲存：在 App 內預覽、檔案預覽等無法存取 localStorage 的環境，改用暫存記憶體，網頁照樣可操作 */
+const MEM={};let STORAGE_OK=true;
+try{const k='__mll_test';window.localStorage.setItem(k,'1');window.localStorage.removeItem(k)}catch(e){STORAGE_OK=false}
+const store={get(k){try{return STORAGE_OK?localStorage.getItem(k):(MEM[k]??null)}catch(e){return MEM[k]??null}},set(k,v){try{if(STORAGE_OK)localStorage.setItem(k,v);else MEM[k]=v}catch(e){MEM[k]=v}}};
 const N5_RAW=`私|わたし|我
 あなた|あなた|你
 人|ひと|人
@@ -486,8 +491,8 @@ let db=loadData(), editing=null, formType=null, supabase=null, session=null;
 let rq=[], rqDate=null, revealed=false, sessionDone=0, sessionTotal=0;
 
 function blank(){return {logs:[],phrases:[],errors:[],reviews:[],cards:[],activity:{},settings:{language:'日文',newPerDay:10,examLevel:'',examDate:''}}}
-function loadData(){try{let x=JSON.parse(localStorage.getItem(KEY)||'{}');let b=blank();return {...b,...x,settings:{...b.settings,...(x.settings||{})},activity:x.activity||{},cards:x.cards||[]}}catch(e){return blank()}}
-function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function loadData(){try{let x=JSON.parse(store.get(KEY)||'{}');let b=blank();return {...b,...x,settings:{...b.settings,...(x.settings||{})},activity:x.activity||{},cards:x.cards||[]}}catch(e){return blank()}}
+function save(){store.set(KEY,JSON.stringify(db))}
 function persist(){save();renderAll()}
 function uid(){return 'mll-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8)}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -502,7 +507,7 @@ function act(d=today()){return db.activity[d]||(db.activity[d]={reviews:0,newSee
 
 /* ---------- navigation ---------- */
 const PAGES=['dashboard','review','daily','phrases','errors','reviews','settings'];
-function navigate(p){if(!PAGES.includes(p))p='dashboard';document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('page-'+p).classList.add('active');document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));document.getElementById('moreBtn').classList.toggle('active',['errors','reviews','settings'].includes(p));history.replaceState(null,'','#'+p);window.scrollTo(0,0);if(p==='dashboard')renderDashboard();if(p==='review')enterReview()}
+function navigate(p){if(!PAGES.includes(p))p='dashboard';document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('page-'+p).classList.add('active');document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));document.getElementById('moreBtn').classList.toggle('active',['errors','reviews','settings'].includes(p));try{history.replaceState(null,'','#'+p)}catch(e){}window.scrollTo(0,0);if(p==='dashboard')renderDashboard();if(p==='review')enterReview()}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
 function openSheet(){document.getElementById('sheet').classList.add('open')}
 function closeSheet(){document.getElementById('sheet').classList.remove('open')}
@@ -626,8 +631,8 @@ function copySQL(){navigator.clipboard.writeText(document.getElementById('sqlTex
 
 /* ---------- cloud ---------- */
 const SYNC_KEYS=['logs','phrases','errors','reviews','cards'];
-function cloudConfig(){try{return JSON.parse(localStorage.getItem(CFG)||'{}')}catch(e){return {}}}
-function saveSupabase(){let url=document.getElementById('sbUrl').value.trim(),key=document.getElementById('sbKey').value.trim();if(!url||!key){toast('請填入 URL 與 anon key');return}localStorage.setItem(CFG,JSON.stringify({url,key}));initSupabase();toast('連線設定已儲存')}
+function cloudConfig(){try{return JSON.parse(store.get(CFG)||'{}')}catch(e){return {}}}
+function saveSupabase(){let url=document.getElementById('sbUrl').value.trim(),key=document.getElementById('sbKey').value.trim();if(!url||!key){toast('請填入 URL 與 anon key');return}store.set(CFG,JSON.stringify({url,key}));initSupabase();toast('連線設定已儲存')}
 function initSupabase(){let c=cloudConfig();if(c.url)document.getElementById('sbUrl').value=c.url;if(c.key)document.getElementById('sbKey').value=c.key;if(c.url&&c.key&&window.supabase){supabase=window.supabase.createClient(c.url,c.key);document.getElementById('cloudMessage').textContent='已載入 Supabase 設定，可以登入。';return true}return false}
 async function connectCloud(){if(!initSupabase()){toast('請先填入 Supabase 設定');return}try{let {error}=await supabase.from('language_records').select('id').limit(1);if(error)throw error;document.getElementById('cloudMessage').textContent='連線成功，資料表可正常存取。';toast('雲端連線成功')}catch(e){document.getElementById('cloudMessage').textContent='連線失敗：'+e.message}}
 async function authCloud(action){if(action==='logout'){if(supabase)await supabase.auth.signOut();session=null;updateAuth();toast('已登出');return}if(!initSupabase()){toast('請先設定 Supabase');return}let email=document.getElementById('sbEmail').value.trim(),password=document.getElementById('sbPassword').value;if(!email||!password){toast('請輸入電子郵件與密碼');return}try{let result=action==='signup'?await supabase.auth.signUp({email,password}):await supabase.auth.signInWithPassword({email,password});if(result.error)throw result.error;session=result.data.session;document.getElementById('cloudMessage').textContent=action==='signup'?'帳號建立完成。若專案要求 Email 確認，請先完成確認再登入。':'登入成功，正在同步資料…';if(session)await syncCloud();updateAuth()}catch(e){document.getElementById('cloudMessage').textContent='登入失敗：'+e.message}}
@@ -639,7 +644,8 @@ else{document.getElementById('cloudMessage').textContent='雲端與本機目前�
 async function pushCloud(){let rows=[];SYNC_KEYS.forEach(k=>db[k].forEach(x=>rows.push({id:x.id,user_id:session.user.id,record_type:k,data:x,updated_at:new Date().toISOString()})));for(let i=0;i<rows.length;i+=500){let {error}=await supabase.from('language_records').upsert(rows.slice(i,i+500),{onConflict:'user_id,id'});if(error)throw error}}
 async function restoreSession(){if(initSupabase()){try{let r=await supabase.auth.getSession();session=r.data.session;updateAuth();if(session)document.getElementById('cloudMessage').textContent='已恢復登入狀態，可按「手動同步」。'}catch(e){}}}
 
-renderAll();restoreSession();navigate((location.hash||'#dashboard').slice(1));
+renderAll();restoreSession();let h0='dashboard';try{h0=(location.hash||'#dashboard').slice(1)}catch(e){}navigate(h0);
+if(!STORAGE_OK)document.getElementById('previewWarn').hidden=false;
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(rqDate&&rqDate!==today())rq=[];renderAll()}});
 </script>
 </body></html>
