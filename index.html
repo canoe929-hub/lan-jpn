@@ -202,7 +202,7 @@ h1{font-size:27px}
   </nav>
   <div class="nav-label">系統</div>
   <nav class="nav"><button data-page="settings"><span class="ico">⚙</span>設定與備份</button></nav>
-  <div class="side-bottom"><div id="syncLabel">● 僅儲存於此裝置</div><div style="margin-top:6px">Version 2.5 · Japanese first</div></div>
+  <div class="side-bottom"><div id="syncLabel">● 僅儲存於此裝置</div><div style="margin-top:6px">Version 2.6 · Japanese first</div></div>
 </aside>
 
 <main class="main">
@@ -295,7 +295,7 @@ h1{font-size:27px}
         <div class="notice" style="margin:14px 0" id="deckInfo"></div>
         <div class="row wrap"><button class="btn soft small" onclick="importLevel('N5')">匯入 N5 單字</button><button class="btn soft small" onclick="importLevel('N4')">匯入 N4 單字</button><button class="btn soft small" onclick="importStarter()">匯入旅行會話句</button></div>
       </div>
-      <div class="card"><h2>🔊 發音測試</h2><div class="sub">沒聲音時按這裡，畫面會顯示診斷結果。</div><button class="btn soft small" style="margin-top:12px" onclick="testSpeech()">測試發音：こんにちは</button><div class="notice" id="speechDiag" style="margin-top:12px;display:none"></div><div class="sub" style="margin-top:10px">App 版本：<b>2.5</b></div>
+      <div class="card"><h2>🔊 發音測試</h2><div class="sub">沒聲音時按這裡，畫面會顯示診斷結果。</div><button class="btn soft small" style="margin-top:12px" onclick="testSpeech()">測試發音：こんにちは</button><div class="notice" id="speechDiag" style="margin-top:12px;display:none"></div><div class="sub" style="margin-top:10px">App 版本：<b>2.6</b></div>
       </div>
       <div class="card"><h2>📱 加到手機主畫面</h2><div class="sub">放上 GitHub Pages 後，從主畫面一點就進複習。</div>
         <div class="notice" style="margin-top:14px"><b>iPhone（Safari）</b>：打開「今日複習」頁 → 分享 → 加入主畫面<br><b>Android（Chrome）</b>：打開「今日複習」頁 → ⋮ → 加到主畫面<br>從複習頁加入，圖示會直接開到複習畫面。</div>
@@ -425,7 +425,7 @@ let JA_VOICE=null,VOICE_WARNED=false;
 function loadVoices(){try{let vs=speechSynthesis.getVoices();JA_VOICE=vs.find(v=>/^ja/i.test(v.lang)&&/Kyoko|O-ren|Otoya|Hattori/i.test(v.name))||vs.find(v=>/^ja/i.test(v.lang))||null}catch(e){}}
 if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
 function speak(txt){if(!('speechSynthesis' in window)){toast('此瀏覽器不支援發音');return}
-  loadVoices();let u=new SpeechSynthesisUtterance(txt);window._mllUtt=u;/* 保留參照，避免 iOS 還沒唸就被回收 */u.lang='ja-JP';u.rate=.85;u.volume=1;if(JA_VOICE)u.voice=JA_VOICE;
+  if(listening&&recog){try{recog.abort()}catch(e){}listening=false}setAudioMode('playback');loadVoices();let u=new SpeechSynthesisUtterance(txt);window._mllUtt=u;/* 保留參照，避免 iOS 還沒唸就被回收 */u.lang='ja-JP';u.rate=.85;u.volume=1;if(JA_VOICE)u.voice=JA_VOICE;
   else if(!VOICE_WARNED){VOICE_WARNED=true;toast('找不到日文語音，請到 iPhone 設定下載日文語音')}
   u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')toast('發音失敗：'+e.error)};
   /* Safari 若 cancel 後立刻 speak 常會沒聲音，改成稍等再播 */
@@ -481,10 +481,12 @@ function listen(){const SR=window.SpeechRecognition||window.webkitSpeechRecognit
   if(!SR){toast('這個瀏覽器不支援直接辨識，請用下方輸入框＋鍵盤 🎤 聽寫');document.getElementById('dictIn')?.focus();return}
   if(listening&&recog){recog.stop();return}
   try{recog=new SR();recog.lang='ja-JP';recog.interimResults=false;recog.maxAlternatives=3;recog.continuous=false}catch(e){toast('無法啟動語音辨識，請改用鍵盤 🎤 聽寫');return}
-  recog.onresult=e=>{let r=e.results[e.results.length-1],alts=[];for(let k=0;k<r.length;k++)alts.push(r[k].transcript);checkSpeech(alts)};
+  recog.onresult=e=>{let r=e.results[e.results.length-1],alts=[];for(let k=0;k<r.length;k++)alts.push(r[k].transcript);try{recog.abort()}catch(_){}checkSpeech(alts)};
   recog.onerror=e=>{let m={'not-allowed':'請允許使用麥克風（Safari 設定 → 麥克風）','service-not-allowed':'語音辨識未開啟，請到 iPhone 設定開啟 Siri 與聽寫','no-speech':'沒有聽到聲音，請再說一次','audio-capture':'找不到麥克風'}[e.error];toast(m||('辨識失敗：'+e.error))};
-  recog.onend=()=>{listening=false;let b=document.getElementById('micBtn');if(b){b.classList.remove('on');b.textContent='🎤 說說看'}};
-  try{recog.start();listening=true;let b=document.getElementById('micBtn');if(b){b.classList.add('on');b.textContent='● 聆聽中…（再按一次停止）'}}catch(e){toast('無法啟動語音辨識，請改用鍵盤 🎤 聽寫')}}
+  recog.onend=()=>{listening=false;setAudioMode('playback');let b=document.getElementById('micBtn');if(b){b.classList.remove('on');b.textContent='🎤 說說看'}};
+  try{speechSynthesis&&speechSynthesis.cancel();setAudioMode('play-and-record');recog.start();listening=true;let b=document.getElementById('micBtn');if(b){b.classList.add('on');b.textContent='● 聆聽中…（再按一次停止）'}}catch(e){toast('無法啟動語音辨識，請改用鍵盤 🎤 聽寫')}}
+/* iOS：用過麥克風後，聲音常被切到聽筒或變很小聲；用 audioSession 切回「播放」模式 */
+function setAudioMode(t){try{if(navigator.audioSession)navigator.audioSession.type=t}catch(e){}}
 function speechPanel(c){let h=heard&&heardFor===c.id?heard:null;
   let res=h?`<div class="heard" id="heardBox"><div class="row between"><span class="sub">手機聽到：<b style="color:var(--ink)">${esc(h.text)}</b></span><span class="score ${h.score>=90?'good':h.score>=70?'ok':'low'}">${h.score}%</span></div><div class="jp" style="margin-top:6px;font-size:20px">${h.html}</div><div class="sub" style="margin-top:6px">${h.score>=90?'很棒！日本人應該聽得懂 👏':h.score>=70?'很接近了，紅色的部分再說清楚一點。':'差距比較大，先按 🔊 聽一遍再試。'}</div></div>`:'';
   return `<div class="speakbox"><div class="row"><button class="btn soft" id="micBtn" onclick="listen()">🎤 說說看</button><span class="sub">說完手機會自動比對</span></div><div class="row" style="margin-top:8px"><input id="dictIn" class="dict" placeholder="或點這裡，用鍵盤的 🎤 聽寫" enterkeyhint="done" onkeydown="if(event.key==='Enter'){event.preventDefault();checkTyped()}"><button class="btn small" onclick="checkTyped()">比對</button></div>${res}<div class="sub" style="margin-top:6px;font-size:11.5px">分數代表手機聽懂的程度，不代表腔調是否標準。</div></div>`}
