@@ -193,7 +193,7 @@ h1{font-size:27px}
   </nav>
   <div class="nav-label">系統</div>
   <nav class="nav"><button data-page="settings"><span class="ico">⚙</span>設定與備份</button></nav>
-  <div class="side-bottom"><div id="syncLabel">● 僅儲存於此裝置</div><div style="margin-top:6px">Version 2.0 · Japanese first</div></div>
+  <div class="side-bottom"><div id="syncLabel">● 僅儲存於此裝置</div><div style="margin-top:6px">Version 2.4 · Japanese first</div></div>
 </aside>
 
 <main class="main">
@@ -285,6 +285,8 @@ h1{font-size:27px}
       <div class="card"><h2>單字庫</h2><div class="sub">內建 JLPT N5、N4 單字（Tanos 版），附讀音、中文與英文原文。</div>
         <div class="notice" style="margin:14px 0" id="deckInfo"></div>
         <div class="row wrap"><button class="btn soft small" onclick="importLevel('N5')">匯入 N5 單字</button><button class="btn soft small" onclick="importLevel('N4')">匯入 N4 單字</button></div>
+      </div>
+      <div class="card"><h2>🔊 發音測試</h2><div class="sub">沒聲音時按這裡，畫面會顯示診斷結果。</div><button class="btn soft small" style="margin-top:12px" onclick="testSpeech()">測試發音：こんにちは</button><div class="notice" id="speechDiag" style="margin-top:12px;display:none"></div><div class="sub" style="margin-top:10px">App 版本：<b>2.4</b></div>
       </div>
       <div class="card"><h2>📱 加到手機主畫面</h2><div class="sub">放上 GitHub Pages 後，從主畫面一點就進複習。</div>
         <div class="notice" style="margin-top:14px"><b>iPhone（Safari）</b>：打開「今日複習」頁 → 分享 → 加入主畫面<br><b>Android（Chrome）</b>：打開「今日複習」頁 → ⋮ → 加到主畫面<br>從複習頁加入，圖示會直接開到複習畫面。</div>
@@ -411,7 +413,7 @@ let JA_VOICE=null,VOICE_WARNED=false;
 function loadVoices(){try{let vs=speechSynthesis.getVoices();JA_VOICE=vs.find(v=>/^ja/i.test(v.lang)&&/Kyoko|O-ren|Otoya|Hattori/i.test(v.name))||vs.find(v=>/^ja/i.test(v.lang))||null}catch(e){}}
 if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
 function speak(txt){if(!('speechSynthesis' in window)){toast('此瀏覽器不支援發音');return}
-  loadVoices();let u=new SpeechSynthesisUtterance(txt);u.lang='ja-JP';u.rate=.85;u.volume=1;if(JA_VOICE)u.voice=JA_VOICE;
+  loadVoices();let u=new SpeechSynthesisUtterance(txt);window._mllUtt=u;/* 保留參照，避免 iOS 還沒唸就被回收 */u.lang='ja-JP';u.rate=.85;u.volume=1;if(JA_VOICE)u.voice=JA_VOICE;
   else if(!VOICE_WARNED){VOICE_WARNED=true;toast('找不到日文語音，請到 iPhone 設定下載日文語音')}
   u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')toast('發音失敗：'+e.error)};
   /* Safari 若 cancel 後立刻 speak 常會沒聲音，改成稍等再播 */
@@ -419,6 +421,16 @@ function speak(txt){if(!('speechSynthesis' in window)){toast('此瀏覽器不支
 function levelCard([id,w,r,zh,en],lv){return newCard({id,front:w,reading:r,meaning:zh,en,source:lv})}
 const n5Card=d=>levelCard(d,'N5');
 function migrateDeck(){let old=db.cards.filter(c=>/^n5-/.test(c.id));if(!old.length)return;let seenOld=new Map(old.filter(c=>c.seen).map(c=>[c.front,c]));let have=new Set(db.cards.map(c=>c.id));let add=N5_DATA.filter(d=>!have.has(d[0])).map(d=>{let c=n5Card(d),o=seenOld.get(c.front);if(o){['reps','interval','ease','due','lapses','seen'].forEach(k=>c[k]=o[k]);seenOld.delete(c.front)}return c});db.cards=db.cards.filter(c=>!/^n5-/.test(c.id)).concat(add);save()}
+function testSpeech(){let el=document.getElementById('speechDiag');el.style.display='block';
+  if(!('speechSynthesis' in window)){el.innerHTML='❌ 這個瀏覽器不支援語音朗讀。';return}
+  loadVoices();let vs=speechSynthesis.getVoices(),ja=vs.filter(v=>/^ja/i.test(v.lang));
+  let lines=[`語音總數：<b>${vs.length}</b>`,`日文語音：<b>${ja.length?ja.map(v=>esc(v.name)).join('、'):'找不到'}</b>`,`使用中：<b>${JA_VOICE?esc(JA_VOICE.name):'系統預設'}</b>`];
+  el.innerHTML=lines.join('<br>')+'<br>狀態：播放中…';
+  let u=new SpeechSynthesisUtterance('こんにちは');window._mllUtt=u;u.lang='ja-JP';u.rate=.9;if(JA_VOICE)u.voice=JA_VOICE;
+  let started=false;u.onstart=()=>{started=true;el.innerHTML=lines.join('<br>')+'<br>狀態：✅ 已開始播放。若仍聽不到，請關閉靜音模式並調高音量。'};
+  u.onerror=e=>{el.innerHTML=lines.join('<br>')+'<br>狀態：❌ 播放失敗（'+esc(e.error||'未知')+'）'};
+  speechSynthesis.cancel();speechSynthesis.speak(u);
+  setTimeout(()=>{if(!started)el.innerHTML=lines.join('<br>')+'<br>狀態：⚠️ 3 秒內沒有開始播放。請下載日文語音（設定→輔助使用→朗讀內容→聲音→日文），再重新整理。'},3000)}
 function importLevel(lv){let have=new Set(db.cards.map(c=>c.id));let add=LEVELS[lv].map(d=>levelCard(d,lv)).filter(c=>!have.has(c.id));if(!add.length){toast(lv+' 單字已經全部匯入');return}db.cards.push(...add);rq=[];persist();toast('已匯入 '+add.length+' 個 '+lv+' 單字')}
 function importN5(){importLevel('N5')}
 function syncPhraseCard(p,on){let id='ph-'+p.id,i=db.cards.findIndex(c=>c.id===id);if(!on){if(i>=0)db.cards.splice(i,1);return}let data={front:p.japanese,reading:(p.kana&&p.kana!==p.japanese)?p.kana:'',meaning:p.meaning||'',example:p.notes||'',source:'句型',ref:p.id};if(i>=0)Object.assign(db.cards[i],data);else db.cards.unshift(newCard({id,...data}))}
