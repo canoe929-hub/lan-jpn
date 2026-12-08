@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f3ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1a1c19" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="日文複習">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADmElEQVR4Xu3dMU5UURTH4YdxARQ0rMnODWBBaWyoIDEhoaCiMSyAFdi5JhoKlmAxyWQy8EaOmXvPue99X2micS5/fvcNip5c3FxO8J5PjoU5xoFxEKccKAdxyoFyEKccKAdxyoFyEKccKAdxyoFyEKccKAdxyoFyEKccKAdxyoFyEKccKAdxyoFyEKccKAdxn+M/pYT7q9sSv4/urh/6vfCTsf4JhtVu4q0OKxnpmcMydnU4jTHK0eEgxtUuIQOUwzIOa3c+1cfR7pUvSaNTGvXdyjQ1zGlZjUYwp/Qzx9xZtLtlh9DtWOqO490jWPks/vlu5bjnU/2Zg0QjjeO4nxaj63AaRcfR+clrMY57bkXHkfLV4uG0jscw46A/42CWcTCr4ldIn+4en19f9n7LT3ePi/8wfvv5vdRrLDSONXz4D9ueQJGVVLlWLGNXkdPIL0eRg6hmcyy5CUkuh2V88KJJkTkOy/iIxFPKHAfFpY0j8RNiOFlnlTOOrFc7rpQTyxkHQzAOZiWMI6WQC9D/3BLGwSiMg0rXCqNQDpSDOOVAOYhTDpSDOOVAOYhTDpSDOOVAOYhTDmblf1NTSO43+RxF/7+z89+UA88cxCkHykGccqAcxA32Vnag94EL4FrBtUKccqAcxCkHykGccqAcxCkHykHcYF8+//Pra/w1tvLlx+9Wv3QNrhVcK8QpB8pBnHKgHMQN9lZ28e8eS3Gt4FohTjlQDuKUA+UgTjkYvxzPry8+jHvur26bnknRcpyfnjV92Ut1/XDMuRQdx7vEY1frbEzTUOOgs7p/tnJ+evY2FZsfWfmlM9eM494p01R4HJsRvHuVrHYiB66Soy+j+jgO8wjSWvUH0pXfIB/UIhtjPJDax2GNljHMtbLZh3tkT7tZbFS/VnZJyK7WyximHFvbfay2Ih02sVX36xyHrbMinf9fgJGuFTozDmYZB8ZBXEI5Oj9VLUb/c0sYB6MwDoo9c/Qv5OhSTiytHCmvdlBZZ5U2DurLHEfWJ8RYEk8pcxzTlPnKh5C4jGmaTi5uLisck/+fa0/uLDaSy7FV4SzqKHIaVcqxa7UVKbKJrYrjoIgq1woFGQezjAPjIE45UA7ilAPlIE45UA7ilAPlIE45UA7ilAPlIE45UA7ilAPlIE45UA7ilAPlIE45UA7ilAPlIE45UA7ilAPlIE45UA7ilAPlIE45UA7ilAPlIE45UA7ilAPlIO4vyoGoMMm1y74AAAAASUVORK5CYII=">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADmElEQVR4Xu3dMU5UURTH4YdxARQ0rMnODWBBaWyoIDEhoaCiMSyAFdi5JhoKlmAxyWQy8EaOmXvPue99X2micS5/fvcNip5c3FxO8J5PjoU5xoFxEKccKAdxyoFyEKccKAdxyoFyEKccKAdxyoFyEKccKAdxyoFyEKccKAdxyoFyEKccKAdxyoFyEKccKAdxn+M/pYT7q9sSv4/urh/6vfCTsf4JhtVu4q0OKxnpmcMydnU4jTHK0eEgxtUuIQOUwzIOa3c+1cfR7pUvSaNTGvXdyjQ1zGlZjUYwp/Qzx9xZtLtlh9DtWOqO490jWPks/vlu5bjnU/2Zg0QjjeO4nxaj63AaRcfR+clrMY57bkXHkfLV4uG0jscw46A/42CWcTCr4ldIn+4en19f9n7LT3ePi/8wfvv5vdRrLDSONXz4D9ueQJGVVLlWLGNXkdPIL0eRg6hmcyy5CUkuh2V88KJJkTkOy/iIxFPKHAfFpY0j8RNiOFlnlTOOrFc7rpQTyxkHQzAOZiWMI6WQC9D/3BLGwSiMg0rXCqNQDpSDOOVAOYhTDpSDOOVAOYhTDpSDOOVAOYhTDmblf1NTSO43+RxF/7+z89+UA88cxCkHykGccqAcxA32Vnag94EL4FrBtUKccqAcxCkHykGccqAcxCkHykHcYF8+//Pra/w1tvLlx+9Wv3QNrhVcK8QpB8pBnHKgHMQN9lZ28e8eS3Gt4FohTjlQDuKUA+UgTjkYvxzPry8+jHvur26bnknRcpyfnjV92Ut1/XDMuRQdx7vEY1frbEzTUOOgs7p/tnJ+evY2FZsfWfmlM9eM494p01R4HJsRvHuVrHYiB66Soy+j+jgO8wjSWvUH0pXfIB/UIhtjPJDax2GNljHMtbLZh3tkT7tZbFS/VnZJyK7WyximHFvbfay2Ih02sVX36xyHrbMinf9fgJGuFTozDmYZB8ZBXEI5Oj9VLUb/c0sYB6MwDoo9c/Qv5OhSTiytHCmvdlBZZ5U2DurLHEfWJ8RYEk8pcxzTlPnKh5C4jGmaTi5uLisck/+fa0/uLDaSy7FV4SzqKHIaVcqxa7UVKbKJrYrjoIgq1woFGQezjAPjIE45UA7ilAPlIE45UA7ilAPlIE45UA7ilAPlIE45UA7ilAPlIE45UA7ilAPlIE45UA7ilAPlIE45UA7ilAPlIE45UA7ilAPlIE45UA7ilAPlIE45UA7ilAPlIO4vyoGoMMm1y74AAAAASUVORK5CYII=">
+<title>My Language Lab</title>
+<style>
+:root{--bg:#f5f3ee;--bg2:#efece4;--paper:#fffdf8;--ink:#262824;--ink2:#4a4d46;--muted:#8a8c83;--line:#e6e2d7;--green:#5f7a64;--green-d:#4b6450;--green2:#e6ede4;--green3:#d6e2d3;--on-green:#fff;--rust:#b4664f;--rust2:#f6e7e0;--gold:#a9853f;--gold2:#f5eedd;--blue:#5b7590;--blue2:#e5ebf1;--shadow:0 1px 2px rgba(40,40,30,.04),0 10px 30px rgba(40,40,30,.05);--r:16px;--jp:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;--serif:"Iowan Old Style",Georgia,"Noto Serif TC",serif}
+@media(prefers-color-scheme:dark){:root{--bg:#1a1c19;--bg2:#20231f;--paper:#242722;--ink:#ecebe5;--ink2:#c9c9c0;--muted:#8f9188;--line:#343830;--green:#8fae93;--green-d:#a9c6ac;--green2:#2b3a2d;--green3:#33453a;--on-green:#142016;--rust:#df957e;--rust2:#3b2a24;--gold:#d5b26f;--gold2:#3a3222;--blue:#9ab3cc;--blue2:#263140;--shadow:none}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+/* sidebar */
+.sidebar{width:248px;padding:28px 16px;border-right:1px solid var(--line);background:var(--bg2);position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:5}
+.brand{padding:0 12px 26px;display:flex;gap:11px;align-items:center}
+.logo{width:36px;height:36px;border-radius:10px;background:var(--green);color:var(--on-green);display:grid;place-items:center;font-family:var(--jp);font-size:19px;flex:none}
+.brand strong{font-family:var(--serif);font-size:18px;font-weight:500;letter-spacing:-.02em;display:block;line-height:1.2}
+.brand small{display:block;color:var(--muted);letter-spacing:.16em;font-size:9px;margin-top:3px}
+.nav-label{font-size:10px;letter-spacing:.15em;color:var(--muted);padding:14px 12px 6px;opacity:.8}
+.nav button{width:100%;border:0;background:transparent;text-align:left;padding:10px 12px;border-radius:10px;color:var(--ink2);margin:1px 0;display:flex;gap:12px;align-items:center;font-size:13.5px;transition:background .15s}
+.nav button.active{background:var(--paper);color:var(--green-d);box-shadow:var(--shadow);font-weight:500}
+.nav button:hover:not(.active){background:var(--green2)}
+.nav .ico{width:20px;text-align:center;font-size:15px}
+.nav .badge{margin-left:auto;background:var(--rust);color:#fff;border-radius:10px;font-size:10px;padding:1px 7px;font-weight:600}
+.side-bottom{margin-top:auto;padding:12px;color:var(--muted);font-size:11px}
+/* main */
+.main{margin-left:248px;width:calc(100% - 248px);padding:34px clamp(20px,4.5vw,60px) 80px;max-width:1340px}
+.topline{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;gap:12px}
+.eyebrow{font-size:10.5px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+.date{font-size:12.5px;color:var(--muted)}
+h1{font-family:var(--serif);font-weight:500;font-size:32px;letter-spacing:-.03em;margin:4px 0 6px;line-height:1.25}
+h2{font-size:17px;font-weight:600;margin:0 0 2px;letter-spacing:-.01em}
+h3{font-size:14.5px;font-weight:600;margin:0 0 6px}
+.sub{font-size:13px;color:var(--muted)}
+.page{display:none;animation:fade .25s ease}.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.grid{display:grid;gap:16px}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin:18px 0}
+.two{grid-template-columns:1.25fr .75fr}.three{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
+.stat-label{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.stat-value{font-family:var(--serif);font-size:30px;margin-top:4px;line-height:1.2}
+.stat-note{font-size:11px;color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;margin:30px 0 13px;gap:12px}
+.btn{border:1px solid var(--line);background:var(--paper);padding:9px 15px;border-radius:10px;font-size:13px;color:var(--ink);transition:transform .1s,background .15s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--green);border-color:var(--green);color:var(--on-green);font-weight:500}
+.btn.primary:hover{background:var(--green-d)}
+.btn.soft{background:var(--green2);border-color:transparent;color:var(--green-d)}
+.btn.danger{color:var(--rust)}
+.btn.small{padding:6px 11px;font-size:12px;border-radius:8px}
+.btn.big{padding:13px 22px;font-size:15px;border-radius:12px}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--muted)}
+.row{display:flex;gap:10px;align-items:center}.between{justify-content:space-between}.wrap{flex-wrap:wrap}
+.muted{color:var(--muted)}
+.empty{padding:30px 16px;text-align:center;color:var(--muted);font-size:13px}
+.empty .big-ico{font-size:30px;display:block;margin-bottom:6px;opacity:.7}
+.list{display:flex;flex-direction:column}
+.item{padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+.item:last-child{border:0}.item-title{font-size:14px;font-weight:500}
+.item-meta{font-size:12px;color:var(--muted);margin-top:3px}
+.item .acts{display:flex;gap:6px;align-items:flex-start;opacity:.55;transition:opacity .15s}
+.item:hover .acts{opacity:1}
+.pill{display:inline-block;border-radius:20px;background:var(--bg2);padding:2px 9px;font-size:11px;color:var(--muted);font-weight:500;vertical-align:1px}
+.pill.green{background:var(--green2);color:var(--green-d)}.pill.rust{background:var(--rust2);color:var(--rust)}.pill.gold{background:var(--gold2);color:var(--gold)}.pill.blue{background:var(--blue2);color:var(--blue)}
+.progress{height:7px;background:var(--bg2);border-radius:10px;overflow:hidden;margin:10px 0}
+.progress span{display:block;height:100%;background:var(--green);border-radius:10px;transition:width .4s}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}
+.field label{font-size:12px;color:var(--muted);font-weight:500}
+.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:var(--bg);color:var(--ink);outline:none;font-size:14px;transition:border .15s,box-shadow .15s}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--green);box-shadow:0 0 0 3px var(--green2)}
+.field textarea{min-height:84px;resize:vertical}
+.check{display:flex;gap:9px;align-items:center;font-size:13px;color:var(--ink2);grid-column:1/-1;padding:10px 12px;background:var(--green2);border-radius:10px}
+.check input{width:17px;height:17px;accent-color:var(--green)}
+.actions{display:flex;gap:8px;justify-content:flex-end;margin-top:20px}
+/* modal & sheet */
+.modal{position:fixed;inset:0;background:rgba(20,22,18,.4);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:16px;z-index:30}
+.modal.open{display:flex}
+.modalbox{width:min(660px,100%);max-height:90vh;overflow:auto;background:var(--paper);border-radius:20px;padding:24px;box-shadow:0 24px 70px rgba(0,0,0,.18);animation:pop .2s ease}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.close{border:0;background:var(--bg2);width:32px;height:32px;border-radius:50%;font-size:18px;color:var(--muted);display:grid;place-items:center}
+.search input{border:1px solid var(--line);background:var(--bg);padding:9px 13px;border-radius:10px;font-size:13px;width:100%;outline:none}
+.search input:focus{border-color:var(--green)}
+.search{width:min(280px,100%)}
+.jp{font-family:var(--jp);font-size:18px;line-height:1.5}
+/* hero */
+.hero{padding:28px;background:linear-gradient(135deg,var(--green2),var(--bg2));border-radius:22px;position:relative;overflow:hidden;border:1px solid var(--line)}
+.hero:after{content:"学";position:absolute;right:28px;top:-32px;font-family:var(--jp);font-size:150px;color:var(--green3);pointer-events:none;line-height:1.3}
+.hero>*{position:relative;z-index:1}
+.hero .greet{font-family:var(--jp);font-size:15px;color:var(--green-d)}
+.hero .headline{font-family:var(--serif);font-size:28px;margin:4px 0 4px;letter-spacing:-.02em;line-height:1.3}
+.hero .headline b{color:var(--green-d);font-weight:600}
+.hero-meta{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+.chip{background:var(--paper);border:1px solid var(--line);border-radius:30px;padding:5px 12px;font-size:12.5px;color:var(--ink2)}
+.chip b{color:var(--ink)}
+.notice{background:var(--gold2);border-radius:12px;padding:13px 15px;font-size:12.5px;color:var(--ink2);line-height:1.7}
+.notice b{color:var(--ink)}
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.toast{position:fixed;bottom:24px;left:50%;background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:12px;font-size:13px;opacity:0;transform:translate(-50%,10px);transition:.2s;z-index:50;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:14px}
+.day{background:var(--bg2);border-radius:10px;padding:9px 2px;text-align:center;font-size:11px;color:var(--muted)}
+.day b{display:block;font-size:14px;font-weight:500;color:var(--muted);margin-top:2px}
+.day.done{background:var(--green);color:var(--on-green)}.day.done b{color:var(--on-green)}
+.day.today{outline:2px solid var(--green);outline-offset:1px}
+.quick{display:flex;flex-direction:column;justify-content:space-between;transition:transform .15s}
+.quick:hover{transform:translateY(-2px)}
+.quick .num{font-size:11px;color:var(--muted);letter-spacing:.1em}
+.tabs{display:flex;gap:4px;background:var(--bg2);padding:4px;border-radius:12px;width:fit-content}
+/* review */
+.review-wrap{max-width:640px;margin:0 auto}
+.flash{min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:34px 22px;border-radius:24px;cursor:pointer;user-select:none;position:relative}
+.flash .src{position:absolute;top:16px;left:18px}
+.flash .say{position:absolute;top:12px;right:12px;border:0;background:var(--bg2);border-radius:50%;width:40px;height:40px;font-size:17px}
+.flash .word{font-family:var(--jp);font-size:clamp(44px,12vw,70px);line-height:1.25;letter-spacing:.02em;word-break:keep-all}
+.flash .reading{font-family:var(--jp);font-size:20px;color:var(--green-d);margin-top:6px}
+.flash .meaning{font-size:21px;margin-top:14px;font-weight:500}
+.flash .example{font-size:13px;color:var(--muted);margin-top:12px;max-width:440px;white-space:pre-line}
+.flash .hint{font-size:12.5px;color:var(--muted);margin-top:26px}
+.flash hr{width:60px;border:0;border-top:1px solid var(--line);margin:18px auto 4px}
+.grades{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.grade{border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:11px 4px;font-size:14px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:1px;transition:transform .1s}
+.grade:active{transform:scale(.96)}
+.grade small{font-size:11px;font-weight:400;color:var(--muted)}
+.grade.g0{color:var(--rust);background:var(--rust2);border-color:transparent}
+.grade.g1{color:var(--gold);background:var(--gold2);border-color:transparent}
+.grade.g2{color:var(--green-d);background:var(--green2);border-color:transparent}
+.grade.g3{color:var(--blue);background:var(--blue2);border-color:transparent}
+.reveal-btn{width:100%;margin-top:14px}
+.rv-top{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.counts{display:flex;gap:12px}.counts span b{font-weight:600}
+.c-new{color:var(--blue)}.c-due{color:var(--green-d)}
+.kbd{font-size:11px;color:var(--muted);text-align:center;margin-top:12px}
+.done-ico{font-size:46px}
+/* mobile */
+.mobilebar,.sheet{display:none}
+@media(max-width:900px){.sidebar{width:210px}.main{margin-left:210px;width:calc(100% - 210px);padding:26px 22px 60px}.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.three{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){
+.sidebar{display:none}
+.main{margin:0;width:100%;padding:calc(14px + env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom))}
+.topline{margin-bottom:16px}.topline .btn{display:none}
+h1{font-size:27px}
+.stats{gap:10px;margin:14px 0}.card{padding:16px;border-radius:14px}.stat-value{font-size:25px}
+.formgrid,.settings-grid,.three{grid-template-columns:1fr}.field.full{grid-column:auto}
+.section-head{margin-top:24px;flex-wrap:wrap}
+.section-head>.btn.primary{position:fixed;right:16px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:9;border-radius:30px;padding:13px 19px;box-shadow:0 8px 24px rgba(40,60,40,.25)}
+.hero{padding:22px 20px;border-radius:18px}.hero:after{right:2px;font-size:120px}.hero .headline{font-size:23px}
+.item{flex-direction:column}.item .acts{opacity:1}
+.modal{align-items:flex-end;padding:0}
+.modalbox{border-radius:22px 22px 0 0;max-height:92vh;padding:20px 18px calc(20px + env(safe-area-inset-bottom))}
+.mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);z-index:10;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.mobilebar button{border:0;background:none;color:var(--muted);font-size:10.5px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 8px;position:relative;min-width:56px}
+.mobilebar button.active{color:var(--green-d);font-weight:600}
+.mobilebar span{font-size:19px;line-height:1.2}
+.mobilebar .dot{position:absolute;top:2px;right:10px;background:var(--rust);color:#fff;border-radius:9px;font-size:9px;padding:0 5px;font-weight:600}
+.sheet.open{display:block;position:fixed;inset:0;z-index:25;background:rgba(20,22,18,.35)}
+.sheet-box{position:absolute;left:0;right:0;bottom:0;background:var(--paper);border-radius:22px 22px 0 0;padding:10px 14px calc(20px + env(safe-area-inset-bottom));animation:pop .2s}
+.sheet-box button{width:100%;border:0;background:none;text-align:left;padding:15px 10px;font-size:15px;display:flex;gap:14px;border-bottom:1px solid var(--line)}
+.sheet-box button:last-child{border:0}
+.grip{width:38px;height:5px;background:var(--line);border-radius:3px;margin:2px auto 8px}
+.flash{min-height:300px}.kbd{display:none}
+.toast{bottom:calc(90px + env(safe-area-inset-bottom))}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">語</div><div><strong>My Language Lab</strong><small>LEARN · PRACTICE · REFLECT</small></div></div>
+  <div class="nav-label">每日</div>
+  <nav class="nav">
+    <button class="active" data-page="dashboard"><span class="ico">⌂</span>總覽</button>
+    <button data-page="review"><span class="ico">◐</span>今日複習<span class="badge" id="navBadge" hidden></span></button>
+    <button data-page="daily"><span class="ico">✎</span>每日紀錄</button>
+  </nav>
+  <div class="nav-label">知識庫</div>
+  <nav class="nav">
+    <button data-page="phrases"><span class="ico">文</span>句型資料庫</button>
+    <button data-page="errors"><span class="ico">↺</span>錯誤復盤</button>
+    <button data-page="reviews"><span class="ico">◷</span>每週回顧</button>
+  </nav>
+  <div class="nav-label">系統</div>
+  <nav class="nav"><button data-page="settings"><span class="ico">⚙</span>設定與備份</button></nav>
+  <div class="side-bottom"><div id="syncLabel">● 僅儲存於此裝置</div><div style="margin-top:6px">Version 2.0 · Japanese first</div></div>
+</aside>
+
+<main class="main">
+  <div class="topline"><div><div class="eyebrow" id="pageEyebrow">MY LANGUAGE LAB</div><div class="date" id="todayDate"></div></div><div class="row"><span class="pill" id="authStatus">本機模式</span><button class="btn small" onclick="navigate('settings')">設定</button></div></div>
+
+  <!-- DASHBOARD -->
+  <section class="page active" id="page-dashboard">
+    <div class="hero">
+      <div class="greet" id="greet">こんにちは</div>
+      <div class="headline" id="heroHeadline">今天也來學一點日文吧</div>
+      <div class="sub" id="heroSub">小さな一歩を、毎日の習慣に。</div>
+      <div class="hero-meta" id="heroMeta"></div>
+      <div class="row wrap"><button class="btn primary big" onclick="navigate('review')" id="heroBtn">開始今日複習 →</button><button class="btn big" onclick="openModal('daily')">記錄學習</button></div>
+    </div>
+    <div class="grid stats">
+      <div class="card"><div class="stat-label">◐ 已學單字</div><div class="stat-value" id="statCards">0</div><div class="stat-note" id="statCardsNote">張卡片</div></div>
+      <div class="card"><div class="stat-label">⏱ 累積學習</div><div class="stat-value" id="statMinutes">0</div><div class="stat-note">分鐘</div></div>
+      <div class="card"><div class="stat-label">文 句型資料庫</div><div class="stat-value" id="statPhrases">0</div><div class="stat-note">個實用表達</div></div>
+      <div class="card"><div class="stat-label">↺ 待複習錯誤</div><div class="stat-value" id="statErrors">0</div><div class="stat-note">尚未掌握</div></div>
+    </div>
+    <div class="grid two">
+      <div class="card"><div class="row between" style="margin-bottom:6px"><div><h2>近期學習</h2><div class="sub">Recent activity</div></div><button class="btn small" onclick="navigate('daily')">全部</button></div><div id="recentLogs" class="list"></div></div>
+      <div class="card">
+        <h2>本週節奏</h2><div class="sub">有學習紀錄或複習的日子會亮起</div>
+        <div class="weekdays" id="weekChart"></div>
+        <div style="margin-top:18px"><div class="row between"><span class="sub">本週學習天數</span><strong id="weekDays">0 / 7</strong></div><div class="progress"><span id="weekProgress" style="width:0%"></span></div></div>
+        <div style="margin-top:14px"><div class="row between"><span class="sub">N5 入門單字進度</span><strong id="n5Text">—</strong></div><div class="progress"><span id="n5Progress" style="width:0%;background:var(--gold)"></span></div></div>
+      </div>
+    </div>
+    <div class="section-head"><div><h2>學習循環</h2><div class="sub">輸入 → 輸出 → 回饋</div></div></div>
+    <div class="grid three">
+      <div class="card quick"><div><div class="num">01 · INPUT</div><h3 style="margin-top:8px">記錄今天的學習</h3><div class="sub">把聽到、讀到的留下來。</div></div><button class="btn soft small" style="margin-top:14px;width:fit-content" onclick="openModal('daily')">新增紀錄 ＋</button></div>
+      <div class="card quick"><div><div class="num">02 · OUTPUT</div><h3 style="margin-top:8px">收藏實用句型</h3><div class="sub">收進來會自動變成複習卡。</div></div><button class="btn soft small" style="margin-top:14px;width:fit-content" onclick="openModal('phrase')">新增句型 ＋</button></div>
+      <div class="card quick"><div><div class="num">03 · FEEDBACK</div><h3 style="margin-top:8px">整理一次錯誤</h3><div class="sub">把錯誤轉化成下一次的能力。</div></div><button class="btn soft small" style="margin-top:14px;width:fit-content" onclick="openModal('error')">新增錯誤 ＋</button></div>
+    </div>
+  </section>
+
+  <!-- REVIEW -->
+  <section class="page" id="page-review">
+    <div class="review-wrap">
+      <div class="eyebrow">SPACED REPETITION</div><h1>今日複習</h1>
+      <div class="sub" style="margin-bottom:18px">忘記的卡會更快再出現，記得的卡間隔會越拉越長。</div>
+      <div id="reviewArea"></div>
+    </div>
+  </section>
+
+  <!-- DAILY -->
+  <section class="page" id="page-daily">
+    <div class="eyebrow">DAILY PRACTICE</div><h1>每日學習紀錄</h1><div class="sub">記錄輸入、輸出，以及今天真正帶走的東西。</div>
+    <div class="section-head"><div class="search"><input id="dailySearch" placeholder="🔍 搜尋內容…" oninput="renderDaily()"></div><button class="btn primary" onclick="openModal('daily')">＋ 新增紀錄</button></div>
+    <div class="card"><div id="dailyList" class="list"></div></div>
+  </section>
+
+  <!-- PHRASES -->
+  <section class="page" id="page-phrases">
+    <div class="eyebrow">PERSONAL PHRASEBOOK</div><h1>句型資料庫</h1><div class="sub">不只收藏單字，收藏真正能用在生活裡的表達。</div>
+    <div class="section-head"><div class="search"><input id="phraseSearch" placeholder="🔍 搜尋日文、中文或情境…" oninput="renderPhrases()"></div><button class="btn primary" onclick="openModal('phrase')">＋ 新增句型</button></div>
+    <div class="card"><div class="sub" id="phraseCount" style="margin-bottom:4px">0 個項目</div><div id="phraseList" class="list"></div></div>
+  </section>
+
+  <!-- ERRORS -->
+  <section class="page" id="page-errors">
+    <div class="eyebrow">FEEDBACK & IMPROVEMENT</div><h1>錯誤復盤</h1><div class="sub">錯誤不是扣分，而是指出下一個值得練習的地方。</div>
+    <div class="grid three" style="margin-top:20px"><div class="card"><div class="stat-label">累積錯誤</div><div class="stat-value" id="errorTotal">0</div></div><div class="card"><div class="stat-label">待複習</div><div class="stat-value" id="errorOpen" style="color:var(--rust)">0</div></div><div class="card"><div class="stat-label">已掌握</div><div class="stat-value" id="errorSolved" style="color:var(--green-d)">0</div></div></div>
+    <div class="section-head"><div><h2>Error Log</h2><div class="sub">原句、修正與原因</div></div><button class="btn primary" onclick="openModal('error')">＋ 新增錯誤</button></div>
+    <div class="card"><div id="errorList" class="list"></div></div>
+  </section>
+
+  <!-- WEEKLY -->
+  <section class="page" id="page-reviews">
+    <div class="eyebrow">WEEKLY REFLECTION</div><h1>每週回顧</h1><div class="sub">每週花十分鐘，調整下一週的學習方向。</div>
+    <div class="section-head"><div><h2>Reflection Notes</h2><div class="sub">重點是看見變化，不是追求完美。</div></div><button class="btn primary" onclick="openModal('review')">＋ 新增回顧</button></div>
+    <div class="card"><div id="reviewList" class="list"></div></div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="page" id="page-settings">
+    <div class="eyebrow">PREFERENCES & DATA</div><h1>設定與備份</h1><div class="sub">複習節奏、檢定目標、資料備份與跨裝置同步。</div>
+    <div class="grid settings-grid" style="margin-top:22px">
+      <div class="card"><h2>複習與目標</h2><div class="sub" style="margin-bottom:14px">新手建議每天 10 張新卡。</div>
+        <div class="formgrid">
+          <div class="field"><label>每日新卡數</label><select id="setNew"><option>5</option><option>10</option><option>15</option><option>20</option><option>30</option></select></div>
+          <div class="field"><label>主要學習語言</label><select id="mainLanguage"><option value="日文">日文 Japanese</option><option value="英文">英文 English</option><option value="韓文">韓文 Korean</option><option value="其他">其他</option></select></div>
+          <div class="field"><label>目標檢定</label><select id="setLevel"><option value="">尚未設定</option><option>N5</option><option>N4</option><option>N3</option><option>N2</option><option>N1</option></select></div>
+          <div class="field"><label>考試日期</label><input type="date" id="setDate"></div>
+        </div>
+        <button class="btn primary small" style="margin-top:14px" onclick="saveSettings()">儲存設定</button>
+      </div>
+      <div class="card"><h2>單字庫</h2><div class="sub">內建 JLPT N5 入門單字，附讀音與中文。</div>
+        <div class="notice" style="margin:14px 0" id="deckInfo"></div>
+        <button class="btn soft small" onclick="importN5()">匯入 N5 入門單字</button>
+      </div>
+      <div class="card"><h2>📱 加到手機主畫面</h2><div class="sub">放上 GitHub Pages 後，從主畫面一點就進複習。</div>
+        <div class="notice" style="margin-top:14px"><b>iPhone（Safari）</b>：打開「今日複習」頁 → 分享 → 加入主畫面<br><b>Android（Chrome）</b>：打開「今日複習」頁 → ⋮ → 加到主畫面<br>從複習頁加入，圖示會直接開到複習畫面。</div>
+      </div>
+      <div class="card"><h2>本機資料備份</h2><div class="sub">JSON 可完整備份及還原所有紀錄與複習進度。</div>
+        <div class="row wrap" style="margin-top:16px"><button class="btn" onclick="exportJSON()">匯出 JSON</button><button class="btn" onclick="document.getElementById('importFile').click()">匯入 JSON</button><input type="file" id="importFile" accept=".json,application/json" hidden onchange="importJSON(event)"></div>
+        <h2 style="margin-top:22px">Obsidian Markdown</h2><div class="sub">每日紀錄、句型、錯誤及回顧整理成 Markdown。</div>
+        <button class="btn soft small" style="margin-top:12px" onclick="exportMarkdown()">匯出全部 Markdown</button>
+      </div>
+      <div class="card" style="grid-column:1/-1"><h2>雲端同步（Supabase）</h2><div class="sub">登入後手機與電腦共用資料，複習卡也會一起同步。</div>
+        <div class="notice" style="margin:13px 0">只使用 anon / publishable key，<b>不要</b>把 service_role key 放進網頁。</div>
+        <div class="formgrid">
+          <div class="field"><label>Supabase Project URL</label><input id="sbUrl" placeholder="https://xxxx.supabase.co"></div>
+          <div class="field"><label>anon / publishable key</label><input id="sbKey" placeholder="eyJ…"></div>
+        </div>
+        <div class="row wrap" style="margin-top:12px"><button class="btn soft small" onclick="saveSupabase()">儲存連線設定</button><button class="btn small" onclick="connectCloud()">測試連線</button></div>
+        <div class="formgrid" style="margin-top:16px">
+          <div class="field"><label>電子郵件</label><input id="sbEmail" type="email" placeholder="you@example.com"></div>
+          <div class="field"><label>密碼</label><input id="sbPassword" type="password" placeholder="至少 6 個字元"></div>
+        </div>
+        <div class="row wrap" style="margin-top:12px"><button class="btn primary small" onclick="authCloud('signup')">建立帳號</button><button class="btn small" onclick="authCloud('login')">登入</button><button class="btn small" onclick="syncCloud()">手動同步</button><button class="btn small danger" onclick="authCloud('logout')">登出</button></div>
+        <div id="cloudMessage" class="sub" style="margin-top:10px">尚未設定雲端同步。</div>
+        <details style="margin-top:16px"><summary class="sub" style="cursor:pointer">資料表初始化 SQL（在 Supabase SQL Editor 執行一次）</summary>
+<pre id="sqlText" style="white-space:pre-wrap;overflow:auto;background:var(--bg2);padding:13px;border-radius:10px;font-size:11px;margin-top:10px;line-height:1.5">create table if not exists public.language_records (
+  id text not null,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  record_type text not null,
+  data jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now(),
+  primary key (user_id, id)
+);
+alter table public.language_records enable row level security;
+create policy "Users can manage own language records"
+on public.language_records for all
+using (auth.uid() = user_id)
+with check (auth.uid() = user_id);
+</pre><button class="btn small" onclick="copySQL()">複製 SQL</button></details>
+      </div>
+    </div>
+  </section>
+</main>
+</div>
+
+<nav class="mobilebar" id="mobileNav">
+  <button class="active" data-page="dashboard"><span>⌂</span>總覽</button>
+  <button data-page="review"><span>◐</span>複習<i class="dot" id="mobBadge" hidden></i></button>
+  <button data-page="phrases"><span>文</span>句型</button>
+  <button data-page="daily"><span>✎</span>紀錄</button>
+  <button id="moreBtn" onclick="openSheet()"><span>⋯</span>更多</button>
+</nav>
+<div class="sheet" id="sheet" onclick="if(event.target===this)closeSheet()"><div class="sheet-box"><div class="grip"></div>
+  <button onclick="closeSheet();navigate('errors')"><span>↺</span>錯誤復盤</button>
+  <button onclick="closeSheet();navigate('reviews')"><span>◷</span>每週回顧</button>
+  <button onclick="closeSheet();navigate('settings')"><span>⚙</span>設定與備份</button>
+</div></div>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="modalbox"><div class="modalhead"><h2 id="modalTitle">新增紀錄</h2><button class="close" onclick="closeModal()">×</button></div><form id="recordForm" onsubmit="saveRecord(event)"><div id="formFields"></div><div class="actions"><button type="button" class="btn" onclick="closeModal()">取消</button><button class="btn primary" type="submit">儲存</button></div></form></div></div>
+<div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const KEY='mll_v1_data', CFG='mll_v1_cloud';
+const N5_RAW=`私|わたし|我
+あなた|あなた|你
+人|ひと|人
+男|おとこ|男人
+女|おんな|女人
+子供|こども|小孩
+友達|ともだち|朋友
+家族|かぞく|家人
+父|ちち|（自己的）父親
+母|はは|（自己的）母親
+先生|せんせい|老師
+学生|がくせい|學生
+名前|なまえ|名字
+日本|にほん|日本
+日本語|にほんご|日語
+水|みず|水
+お茶|おちゃ|茶
+ご飯|ごはん|飯；一餐
+パン|パン|麵包
+肉|にく|肉
+魚|さかな|魚
+野菜|やさい|蔬菜
+果物|くだもの|水果
+卵|たまご|蛋
+朝|あさ|早上
+昼|ひる|中午
+夜|よる|晚上
+今日|きょう|今天
+明日|あした|明天
+昨日|きのう|昨天
+今|いま|現在
+時間|じかん|時間
+毎日|まいにち|每天
+週末|しゅうまつ|週末
+月曜日|げつようび|星期一
+日曜日|にちようび|星期日
+天気|てんき|天氣
+雨|あめ|雨
+雪|ゆき|雪
+家|いえ|家；房子
+部屋|へや|房間
+駅|えき|車站
+電車|でんしゃ|電車
+車|くるま|汽車
+道|みち|路
+店|みせ|店
+銀行|ぎんこう|銀行
+病院|びょういん|醫院
+学校|がっこう|學校
+会社|かいしゃ|公司
+本|ほん|書
+新聞|しんぶん|報紙
+電話|でんわ|電話
+お金|おかね|錢
+傘|かさ|雨傘
+写真|しゃしん|照片
+犬|いぬ|狗
+猫|ねこ|貓
+山|やま|山
+川|かわ|河
+海|うみ|海
+花|はな|花
+目|め|眼睛
+耳|みみ|耳朵
+口|くち|嘴巴
+手|て|手
+足|あし|腳
+右|みぎ|右邊
+左|ひだり|左邊
+上|うえ|上面
+下|した|下面
+前|まえ|前面
+後ろ|うしろ|後面
+中|なか|裡面
+外|そと|外面
+近く|ちかく|附近
+一つ|ひとつ|一個
+二つ|ふたつ|兩個
+三つ|みっつ|三個
+百|ひゃく|一百
+千|せん|一千
+万|まん|一萬
+円|えん|日圓
+行く|いく|去
+来る|くる|來
+帰る|かえる|回去；回家
+食べる|たべる|吃
+飲む|のむ|喝
+見る|みる|看
+聞く|きく|聽；問
+読む|よむ|讀
+書く|かく|寫
+話す|はなす|說話
+買う|かう|買
+待つ|まつ|等待
+起きる|おきる|起床
+寝る|ねる|睡覺
+休む|やすむ|休息
+働く|はたらく|工作
+分かる|わかる|懂；明白
+会う|あう|見面
+する|する|做
+ある|ある|有（物品）
+いる|いる|有、在（人或動物）
+大きい|おおきい|大的
+小さい|ちいさい|小的
+新しい|あたらしい|新的
+古い|ふるい|舊的
+高い|たかい|貴的；高的
+安い|やすい|便宜的
+暑い|あつい|熱的（天氣）
+寒い|さむい|冷的（天氣）
+おいしい|おいしい|好吃的
+楽しい|たのしい|快樂的；有趣的
+忙しい|いそがしい|忙碌的
+近い|ちかい|近的
+遠い|とおい|遠的
+好き|すき|喜歡
+嫌い|きらい|討厭
+元気|げんき|有精神；健康
+静か|しずか|安靜
+きれい|きれい|漂亮；乾淨
+上手|じょうず|擅長；拿手
+有名|ゆうめい|有名
+いくら|いくら|多少錢
+どこ|どこ|哪裡
+いつ|いつ|什麼時候
+だれ|だれ|誰
+なに|なに|什麼
+どうぞ|どうぞ|請
+ありがとう|ありがとう|謝謝
+すみません|すみません|不好意思；對不起
+おはようございます|おはようございます|早安
+こんばんは|こんばんは|晚安（晚上的問候）
+いただきます|いただきます|開動了`;
+
+let db=loadData(), editing=null, formType=null, supabase=null, session=null;
+let rq=[], rqDate=null, revealed=false, sessionDone=0, sessionTotal=0;
+
+function blank(){return {logs:[],phrases:[],errors:[],reviews:[],cards:[],activity:{},settings:{language:'日文',newPerDay:10,examLevel:'',examDate:''}}}
+function loadData(){try{let x=JSON.parse(localStorage.getItem(KEY)||'{}');let b=blank();return {...b,...x,settings:{...b.settings,...(x.settings||{})},activity:x.activity||{},cards:x.cards||[]}}catch(e){return blank()}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function persist(){save();renderAll()}
+function uid(){return 'mll-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8)}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const pad=n=>String(n).padStart(2,'0');
+function ymd(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function today(){return ymd(new Date())}
+function addDays(s,n){let d=new Date(s+'T00:00:00');d.setDate(d.getDate()+n);return ymd(d)}
+function daysBetween(a,b){return Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/864e5)}
+function fmt(d){if(!d)return '';return new Date(d+'T00:00:00').toLocaleDateString('zh-TW',{month:'numeric',day:'numeric',weekday:'short'})}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2300)}
+function act(d=today()){return db.activity[d]||(db.activity[d]={reviews:0,newSeen:0})}
+
+/* ---------- navigation ---------- */
+const PAGES=['dashboard','review','daily','phrases','errors','reviews','settings'];
+function navigate(p){if(!PAGES.includes(p))p='dashboard';document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('page-'+p).classList.add('active');document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));document.getElementById('moreBtn').classList.toggle('active',['errors','reviews','settings'].includes(p));history.replaceState(null,'','#'+p);window.scrollTo(0,0);if(p==='dashboard')renderDashboard();if(p==='review')enterReview()}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>navigate(b.dataset.page)));
+function openSheet(){document.getElementById('sheet').classList.add('open')}
+function closeSheet(){document.getElementById('sheet').classList.remove('open')}
+document.getElementById('todayDate').textContent=new Date().toLocaleDateString('zh-TW',{year:'numeric',month:'long',day:'numeric',weekday:'long'});
+
+/* ---------- spaced repetition ---------- */
+function newCard(o){return {reps:0,interval:0,ease:2.5,due:null,lapses:0,seen:false,added:today(),...o}}
+function isDue(c,t=today()){return c.seen&&c.due&&c.due<=t}
+function isNew(c){return !c.seen}
+function dueCount(){let t=today();return db.cards.filter(c=>isDue(c,t)).length}
+function newLeft(){return Math.max(0,(+db.settings.newPerDay||10)-(act().newSeen||0))}
+function newAvailable(){return Math.min(newLeft(),db.cards.filter(isNew).length)}
+function schedule(c,g){let i=c.interval||0,e=c.ease||2.5,ni;
+  if(g===0)return {interval:0,ease:Math.max(1.3,e-.2)};
+  if(i===0){ni=g===3?3:1;return {interval:ni,ease:g===3?e+.15:g===1?Math.max(1.3,e-.15):e}}
+  if(g===1){ni=Math.max(i+1,Math.round(i*1.2));e=Math.max(1.3,e-.15)}
+  else if(g===2){ni=Math.max(i+1,Math.round(i*e))}
+  else{ni=Math.max(i+2,Math.round(i*e*1.3));e+=.15}
+  return {interval:Math.min(ni,365),ease:e}}
+function ivLabel(n){return n===0?'<1天':n<30?n+'天':n<365?Math.round(n/30)+'個月':'1年'}
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function buildQueue(){let t=today();let due=shuffle(db.cards.filter(c=>isDue(c,t)).map(c=>c.id));let fresh=db.cards.filter(isNew).slice(0,newLeft()).map(c=>c.id);return due.concat(fresh)}
+function enterReview(){if(rqDate!==today()||!rq.length){rq=buildQueue();rqDate=today();sessionDone=0;sessionTotal=rq.length;revealed=false}renderReview()}
+function curCard(){while(rq.length){let c=db.cards.find(x=>x.id===rq[0]);if(c)return c;rq.shift()}return null}
+function reveal(){if(revealed)return;revealed=true;renderReview()}
+function answer(g){let c=curCard();if(!c||!revealed)return;let t=today(),wasNew=!c.seen,s=schedule(c,g);c.seen=true;c.ease=s.ease;
+  if(g===0){if(!wasNew)c.lapses=(c.lapses||0)+1;c.interval=0;c.due=t;rq.shift();rq.splice(Math.min(rq.length,3+Math.floor(Math.random()*3)),0,c.id)}
+  else{c.interval=s.interval;c.reps=(c.reps||0)+1;c.due=addDays(t,s.interval);rq.shift();sessionDone++}
+  let a=act(t);a.reviews++;if(wasNew)a.newSeen++;
+  revealed=false;save();renderReview();updateBadges()}
+function moreNew(n=5){let ids=db.cards.filter(c=>isNew(c)&&!rq.includes(c.id)).slice(0,n).map(c=>c.id);if(!ids.length){toast('沒有新卡了，先到設定匯入單字');return}rq.push(...ids);sessionTotal+=ids.length;act().newSeen=Math.max(0,(act().newSeen||0)-ids.length);save();renderReview()}
+function speak(txt){if(!('speechSynthesis' in window)){toast('此瀏覽器不支援發音');return}let u=new SpeechSynthesisUtterance(txt);u.lang='ja-JP';u.rate=.85;let v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith('ja'));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u)}
+function importN5(){let have=new Set(db.cards.map(c=>c.id));let add=N5_RAW.trim().split('\n').map((l,i)=>{let [w,r,m]=l.split('|');return newCard({id:'n5-'+pad(i+1).padStart(3,'0'),front:w,reading:r===w?'':r,meaning:m,source:'N5'})}).filter(c=>!have.has(c.id));if(!add.length){toast('N5 單字已經全部匯入');return}db.cards.push(...add);rq=[];persist();toast('已匯入 '+add.length+' 個 N5 單字')}
+function syncPhraseCard(p,on){let id='ph-'+p.id,i=db.cards.findIndex(c=>c.id===id);if(!on){if(i>=0)db.cards.splice(i,1);return}let data={front:p.japanese,reading:(p.kana&&p.kana!==p.japanese)?p.kana:'',meaning:p.meaning||'',example:p.notes||'',source:'句型',ref:p.id};if(i>=0)Object.assign(db.cards[i],data);else db.cards.unshift(newCard({id,...data}))}
+
+function renderReview(){let el=document.getElementById('reviewArea');if(!curCard()){let q=buildQueue();if(q.length){rq=q;rqDate=today();sessionDone=0;sessionTotal=q.length;revealed=false}}
+  if(!db.cards.length){el.innerHTML=`<div class="card empty" style="padding:40px 20px"><span class="big-ico">◐</span><h2 style="color:var(--ink)">還沒有複習卡</h2><div style="margin:6px 0 18px">先匯入內建的 N5 入門單字（${N5_RAW.trim().split('\n').length} 字），或在句型資料庫收藏句子。</div><div class="row wrap" style="justify-content:center"><button class="btn primary" onclick="importN5()">匯入 N5 入門單字</button><button class="btn" onclick="navigate('phrases')">去收藏句型</button></div></div>`;return}
+  let c=curCard();
+  if(!c){let a=act(),tm=db.cards.filter(x=>isDue(x,addDays(today(),1))).length,nl=db.cards.filter(isNew).length;
+    el.innerHTML=`<div class="card" style="text-align:center;padding:36px 22px"><div class="done-ico">🌿</div><h2 style="font-size:21px;margin-top:6px">今天的複習完成了</h2><div class="sub">お疲れさまでした！明天約有 ${tm} 張要複習。</div>
+    <div class="grid three" style="margin:22px 0;text-align:center"><div><div class="stat-value">${a.reviews||0}</div><div class="stat-note">今日作答</div></div><div><div class="stat-value">${streak()}</div><div class="stat-note">連續天數</div></div><div><div class="stat-value">${nl}</div><div class="stat-note">剩餘新卡</div></div></div>
+    <div class="row wrap" style="justify-content:center"><button class="btn primary" onclick="logReview()">記一筆今日學習</button>${nl?'<button class="btn" onclick="moreNew(5)">再學 5 張新卡</button>':'<button class="btn" onclick="navigate(\'settings\')">匯入更多單字</button>'}</div></div>`;return}
+  let nNew=rq.filter(id=>{let x=db.cards.find(k=>k.id===id);return x&&isNew(x)}).length,nDue=rq.length-nNew;
+  let pct=sessionTotal?Math.round(sessionDone/sessionTotal*100):0;
+  let say=esc(c.reading||c.front).replace(/'/g,'');
+  let back=revealed?`<hr>${c.reading?`<div class="reading">${esc(c.reading)}</div>`:''}<div class="meaning">${esc(c.meaning)}</div>${c.example?`<div class="example">${esc(c.example)}</div>`:''}`:`<div class="hint">點卡片或按「顯示答案」</div>`;
+  let btns=revealed?`<div class="grades">${[['忘記',0],['困難',1],['記得',2],['簡單',3]].map(([l,g])=>`<button class="grade g${g}" onclick="answer(${g})">${l}<small>${ivLabel(schedule(c,g).interval)}</small></button>`).join('')}</div>`:`<button class="btn primary big reveal-btn" onclick="reveal()">顯示答案</button>`;
+  el.innerHTML=`<div class="rv-top"><div class="counts"><span class="c-new">新卡 <b>${nNew}</b></span><span class="c-due">複習 <b>${nDue}</b></span></div><span>${sessionDone} / ${sessionTotal}</span></div><div class="progress" style="margin-top:0"><span style="width:${pct}%"></span></div>
+  <div class="card flash" onclick="reveal()"><span class="pill ${c.source==='N5'?'gold':'green'} src">${isNew(c)?'NEW · ':''}${esc(c.source||'')}</span><button class="say" onclick="event.stopPropagation();speak('${say}')" aria-label="發音">🔊</button><div class="word">${esc(c.front)}</div>${back}</div>${btns}<div class="kbd">鍵盤：空白鍵顯示答案 · 1 忘記 · 2 困難 · 3 記得 · 4 簡單</div>`;
+  if(revealed&&db.settings.autoSpeak)speak(c.reading||c.front)}
+document.addEventListener('keydown',e=>{if(!document.getElementById('page-review').classList.contains('active')||document.getElementById('modal').classList.contains('open'))return;if(e.code==='Space'){e.preventDefault();reveal()}else if(['1','2','3','4'].includes(e.key))answer(+e.key-1)});
+function logReview(){let n=act().reviews||0;openModal('daily',null,{method:'單字複習',minutes:Math.max(5,Math.round(n*.25)),topic:'單字複習',content:`今日複習 ${n} 次作答`})}
+
+/* ---------- streak & badges ---------- */
+function studied(d){return db.logs.some(x=>x.date===d)||((db.activity[d]||{}).reviews>0)}
+function streak(){let d=today(),n=0;if(!studied(d))d=addDays(d,-1);while(studied(d)){n++;d=addDays(d,-1)}return n}
+function updateBadges(){let n=dueCount()+newAvailable();['navBadge','mobBadge'].forEach(id=>{let b=document.getElementById(id);b.hidden=!n;b.textContent=n>99?'99+':n})}
+
+/* ---------- forms ---------- */
+const KEYMAP={daily:'logs',phrase:'phrases',error:'errors',review:'reviews'};
+function openModal(type,id=null,preset={}){formType=type;editing=id;let obj=id?db[KEYMAP[type]].find(x=>x.id===id):preset;obj=obj||{};let title={daily:'每日學習紀錄',phrase:'句型',error:'錯誤復盤',review:'每週回顧'};document.getElementById('modalTitle').textContent=(id?'編輯':'新增')+title[type];let f='';
+const field=(label,name,val='',kind='text',full=false,ph='')=>`<div class="field ${full?'full':''}"><label>${label}</label>${kind==='textarea'?`<textarea name="${name}" placeholder="${ph}">${esc(val)}</textarea>`:`<input name="${name}" type="${kind}" value="${esc(val)}" placeholder="${ph}">`}</div>`;
+const select=(label,name,opts,val,full=false)=>`<div class="field ${full?'full':''}"><label>${label}</label><select name="${name}">${opts.map(o=>`<option ${val===o?'selected':''}>${o}</option>`).join('')}</select></div>`;
+if(type==='daily'){f=`<div class="formgrid">${field('日期','date',obj.date||today(),'date')}${field('學習時間（分鐘）','minutes',obj.minutes??20,'number')}${select('學習方式','method',['單字複習','聽力','口說','閱讀','寫作','文法','情境對話','混合練習'],obj.method||'情境對話')}${field('語言','language',obj.language||db.settings.language||'日文')}${field('今日主題','topic',obj.topic||'','text',true,'例如：餐廳點餐、交通問路')}${field('今日學習內容','content',obj.content||'','textarea',true,'今天接觸了什麼內容？')}${field('今日學會的句子','learned',obj.learned||'','textarea',true,'日文句子、假名、中文意思…')}${field('遇到的困難','difficulty',obj.difficulty||'','textarea',true,'今天哪裡卡住？')}${field('今日心得','reflection',obj.reflection||'','textarea',true,'今天的發現或下次想改善的地方…')}</div>`}
+if(type==='phrase'){let hasCard=id?db.cards.some(c=>c.id==='ph-'+id):true;f=`<div class="formgrid">${field('日文表達','japanese',obj.japanese||'','text',true,'三人です。')}${field('假名／讀音','kana',obj.kana||'','text',true,'さんにんです。')}${field('中文意思','meaning',obj.meaning||'','text',true,'三個人。')}${field('使用情境','context',obj.context||'日常生活','text')}${select('熟悉程度','level',['初次接觸','學習中','熟悉','能自然使用'],obj.level||'學習中')}${field('例句／補充','notes',obj.notes||'','textarea',true,'補充用法、例句或注意事項')}<label class="check"><input type="checkbox" name="toCard" ${hasCard?'checked':''}> 加入每日複習卡</label></div>`}
+if(type==='error'){f=`<div class="formgrid">${field('日期','date',obj.date||today(),'date')}${select('錯誤類型','category',['單字不熟','文法錯誤','助詞使用','發音問題','聽不懂','反應太慢','中文直譯','其他'],obj.category||'文法錯誤')}${field('原本表達','original',obj.original||'','textarea',true,'自己原本說的句子')}${field('正確表達','correct',obj.correct||'','textarea',true,'修正後自然的說法')}${field('錯誤原因','reason',obj.reason||'','textarea',true,'為什麼會錯？')}${select('掌握狀態','status',['待複習','練習中','已掌握'],obj.status||'待複習')}${field('下次複習日期','nextReview',obj.nextReview||'','date')}</div>`}
+if(type==='review'){f=`<div class="formgrid">${field('回顧日期','date',obj.date||today(),'date')}${field('週次標題','title',obj.title||'','text',false,'例如：12 月第 2 週')}${field('這週真正學會了什麼？','learned',obj.learned||'','textarea',true)}${field('哪些句子已能自然說出？','mastered',obj.mastered||'','textarea',true)}${field('重複發生的錯誤？','mistakes',obj.mistakes||'','textarea',true)}${field('下週最值得改善的一件事？','next',obj.next||'','textarea',true)}</div>`}
+document.getElementById('formFields').innerHTML=f;document.getElementById('modal').classList.add('open')}
+function closeModal(){document.getElementById('modal').classList.remove('open')}
+function saveRecord(e){e.preventDefault();let fd=new FormData(e.target),o=Object.fromEntries(fd.entries());let key=KEYMAP[formType];let toCard=fd.has('toCard');delete o.toCard;o.id=editing||uid();if(formType==='daily')o.minutes=Number(o.minutes)||0;if(formType==='phrase'&&!o.japanese.trim()){toast('請輸入日文表達');return}
+let i=db[key].findIndex(x=>x.id===o.id);if(i>=0)db[key][i]=o;else db[key].unshift(o);
+if(formType==='phrase'){syncPhraseCard(o,toCard);rq=[]}
+persist();closeModal();toast(formType==='phrase'&&toCard&&!editing?'已儲存，並加入複習卡':'已儲存')}
+function del(type,id){if(!confirm('確定要刪除這筆紀錄嗎？'))return;db[type]=db[type].filter(x=>x.id!==id);if(type==='phrases')db.cards=db.cards.filter(c=>c.id!=='ph-'+id);persist();toast('已刪除')}
+const acts=(t,k,id)=>`<div class="acts"><button class="btn small" onclick="openModal('${t}','${id}')">編輯</button><button class="btn small ghost danger" onclick="del('${k}','${id}')">刪除</button></div>`;
+const emptyBox=(ico,txt)=>`<div class="empty"><span class="big-ico">${ico}</span>${txt}</div>`;
+
+/* ---------- renders ---------- */
+function renderDashboard(){
+  let h=new Date().getHours();document.getElementById('greet').textContent=h<11?'おはようございます':h<18?'こんにちは':'こんばんは';
+  let due=dueCount(),nw=newAvailable(),st=streak();
+  let hl=document.getElementById('heroHeadline'),btn=document.getElementById('heroBtn');
+  if(!db.cards.length){hl.innerHTML='先匯入 <b>N5 入門單字</b>，開始每天複習';btn.textContent='開始 →'}
+  else if(due+nw===0){hl.innerHTML='今天的複習 <b>已完成</b> 🌿';btn.textContent='查看複習 →'}
+  else{hl.innerHTML=`今天有 <b>${due}</b> 張複習、<b>${nw}</b> 張新卡`;btn.textContent='開始今日複習 →'}
+  let meta=[`<span class="chip">🔥 連續 <b>${st}</b> 天</span>`,`<span class="chip">今日作答 <b>${act().reviews||0}</b></span>`];
+  if(db.settings.examDate){let d=daysBetween(today(),db.settings.examDate);if(d>=0)meta.push(`<span class="chip">🎯 ${esc(db.settings.examLevel||'JLPT')} 倒數 <b>${d}</b> 天</span>`)}
+  else meta.push(`<span class="chip" style="cursor:pointer" onclick="navigate('settings')">🎯 設定檢定目標</span>`);
+  document.getElementById('heroMeta').innerHTML=meta.join('');
+  let seen=db.cards.filter(c=>c.seen).length;document.getElementById('statCards').textContent=seen;document.getElementById('statCardsNote').textContent=`共 ${db.cards.length} 張卡片`;
+  document.getElementById('statMinutes').textContent=db.logs.reduce((s,x)=>s+(+x.minutes||0),0);
+  document.getElementById('statPhrases').textContent=db.phrases.length;
+  document.getElementById('statErrors').textContent=db.errors.filter(x=>x.status!=='已掌握').length;
+  document.getElementById('recentLogs').innerHTML=db.logs.slice(0,4).map(x=>`<div class="item"><div><div class="item-title">${esc(x.topic||'未命名學習')} <span class="pill">${esc(x.method||'')}</span></div><div class="item-meta">${fmt(x.date)}${x.content?' · '+esc(x.content).slice(0,60):''}</div></div><div class="muted" style="font-size:12px;white-space:nowrap">${x.minutes||0} 分</div></div>`).join('')||emptyBox('✎','還沒有學習紀錄，從今天開始吧。');
+  let days=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let s=ymd(d);days.push({s,label:['日','一','二','三','四','五','六'][d.getDay()],done:studied(s),today:i===0})}
+  document.getElementById('weekChart').innerHTML=days.map(x=>`<div class="day ${x.done?'done':''} ${x.today?'today':''}">${x.label}<b>${x.done?'●':'·'}</b></div>`).join('');
+  let n=days.filter(x=>x.done).length;document.getElementById('weekDays').textContent=n+' / 7';document.getElementById('weekProgress').style.width=(n/7*100)+'%';
+  let n5=db.cards.filter(c=>c.source==='N5'),n5s=n5.filter(c=>c.seen).length;document.getElementById('n5Text').textContent=n5.length?`${n5s} / ${n5.length}`:'尚未匯入';document.getElementById('n5Progress').style.width=n5.length?(n5s/n5.length*100)+'%':'0%'}
+function renderDaily(){let q=(document.getElementById('dailySearch')?.value||'').toLowerCase();let a=db.logs.filter(x=>JSON.stringify(x).toLowerCase().includes(q));document.getElementById('dailyList').innerHTML=a.map(x=>`<div class="item"><div style="flex:1"><div class="item-title">${esc(x.topic||'未命名學習')} <span class="pill green">${esc(x.method||'')}</span></div><div class="item-meta">${fmt(x.date)} · ${x.minutes||0} 分鐘 · ${esc(x.language||'日文')}</div>${x.content?`<div style="font-size:13.5px;margin-top:8px">${esc(x.content)}</div>`:''}${x.learned?`<div class="jp" style="margin-top:8px;white-space:pre-line">${esc(x.learned)}</div>`:''}${x.reflection?`<div class="item-meta" style="margin-top:6px">心得：${esc(x.reflection)}</div>`:''}</div>${acts('daily','logs',x.id)}</div>`).join('')||emptyBox('✎',q?'找不到符合的紀錄。':'尚無紀錄，按「新增紀錄」開始。')}
+function renderPhrases(){let q=(document.getElementById('phraseSearch')?.value||'').toLowerCase();let a=db.phrases.filter(x=>JSON.stringify(x).toLowerCase().includes(q));document.getElementById('phraseCount').textContent=a.length+' 個項目';let cardIds=new Set(db.cards.map(c=>c.id));document.getElementById('phraseList').innerHTML=a.map(x=>`<div class="item"><div style="flex:1"><div class="row" style="gap:8px"><div class="jp">${esc(x.japanese)}</div><button class="btn small ghost" style="padding:2px 6px" onclick="speak('${esc(x.kana||x.japanese).replace(/'/g,'')}')">🔊</button></div>${x.kana&&x.kana!==x.japanese?`<div class="item-meta" style="margin-top:0">${esc(x.kana)}</div>`:''}<div style="font-size:14px;margin-top:5px">${esc(x.meaning||'')}</div><div class="item-meta">${esc(x.context||'')} · <span class="pill green">${esc(x.level||'學習中')}</span>${cardIds.has('ph-'+x.id)?' <span class="pill gold">◐ 複習中</span>':''}</div>${x.notes?`<div class="item-meta" style="white-space:pre-line">${esc(x.notes)}</div>`:''}</div>${acts('phrase','phrases',x.id)}</div>`).join('')||emptyBox('文',q?'找不到符合的句型。':'尚無句型，收藏第一個實用表達吧。')}
+function renderErrors(){document.getElementById('errorTotal').textContent=db.errors.length;document.getElementById('errorOpen').textContent=db.errors.filter(x=>x.status!=='已掌握').length;document.getElementById('errorSolved').textContent=db.errors.filter(x=>x.status==='已掌握').length;document.getElementById('errorList').innerHTML=db.errors.map(x=>`<div class="item"><div style="flex:1"><div class="item-meta" style="margin:0">${fmt(x.date)} · ${esc(x.category)} · <span class="pill ${x.status==='已掌握'?'green':x.status==='練習中'?'gold':'rust'}">${esc(x.status||'待複習')}</span></div><div style="font-size:13.5px;margin-top:9px;color:var(--rust)"><s style="opacity:.75">${esc(x.original)}</s></div><div style="font-size:14.5px;margin-top:4px">→ <b>${esc(x.correct)}</b></div>${x.reason?`<div class="item-meta" style="margin-top:5px">原因：${esc(x.reason)}</div>`:''}${x.nextReview?`<div class="item-meta">下次複習：${fmt(x.nextReview)}</div>`:''}</div>${acts('error','errors',x.id)}</div>`).join('')||emptyBox('↺','尚無錯誤紀錄。記下錯誤，就是進步的起點。')}
+function renderReviews(){document.getElementById('reviewList').innerHTML=db.reviews.map(x=>`<div class="item"><div style="flex:1"><div class="item-title">${esc(x.title||'每週回顧')}</div><div class="item-meta">${fmt(x.date)}</div>${[['這週學會',x.learned],['自然表達',x.mastered],['重複錯誤',x.mistakes],['下週改善',x.next]].filter(y=>y[1]).map(y=>`<div style="font-size:13.5px;margin-top:8px"><span class="pill">${y[0]}</span> ${esc(y[1])}</div>`).join('')}</div>${acts('review','reviews',x.id)}</div>`).join('')||emptyBox('◷','還沒有每週回顧。')}
+function renderSettings(){let s=db.settings;document.getElementById('mainLanguage').value=s.language||'日文';document.getElementById('setNew').value=String(s.newPerDay||10);document.getElementById('setLevel').value=s.examLevel||'';document.getElementById('setDate').value=s.examDate||'';
+  let n5=db.cards.filter(c=>c.source==='N5').length,ph=db.cards.filter(c=>c.source==='句型').length,total=N5_RAW.trim().split('\n').length;
+  document.getElementById('deckInfo').innerHTML=`目前卡片：<b>${db.cards.length}</b> 張（N5 單字 ${n5} / ${total}、句型 ${ph}）<br>新卡依匯入順序出現，句型卡會優先。`}
+function renderAll(){renderDashboard();renderDaily();renderPhrases();renderErrors();renderReviews();renderSettings();updateBadges();if(document.getElementById('page-review').classList.contains('active'))renderReview()}
+function saveSettings(){let s=db.settings;s.language=document.getElementById('mainLanguage').value;s.newPerDay=+document.getElementById('setNew').value;s.examLevel=document.getElementById('setLevel').value;s.examDate=document.getElementById('setDate').value;rq=[];persist();toast('設定已儲存')}
+
+/* ---------- backup ---------- */
+function exportJSON(){download(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),'my-language-lab-backup-'+today()+'.json')}
+function importJSON(e){let file=e.target.files[0];if(!file)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.logs||!x.phrases||!x.errors||!x.reviews)throw Error();if(!confirm('匯入將以備份內容取代目前資料，確定繼續？'))return;let b=blank();db={...b,...x,settings:{...b.settings,...(x.settings||{})},activity:x.activity||{},cards:x.cards||[]};rq=[];persist();toast('資料匯入成功')}catch(err){alert('檔案格式不正確，無法匯入')}e.target.value=''};r.readAsText(file)}
+function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function md(s=''){return String(s).replace(/\r?\n/g,'  \n').replace(/\|/g,'\\|')}
+function exportMarkdown(){let files=[];files.push(['00-Dashboard.md',`# My Language Lab\n\n> Learn · Practice · Reflect\n\n- 匯出日期：${today()}\n- 學習紀錄：${db.logs.length} 筆\n- 累積時間：${db.logs.reduce((s,x)=>s+(+x.minutes||0),0)} 分鐘\n- 已學卡片：${db.cards.filter(c=>c.seen).length} / ${db.cards.length}\n- 連續學習：${streak()} 天\n- 句型：${db.phrases.length} 個\n- 錯誤：${db.errors.length} 筆\n`]);
+files.push(['Daily-Logs.md','# Daily Learning Logs\n\n'+db.logs.map(x=>`## ${x.date||''}｜${x.topic||'學習紀錄'}\n\n- 語言：${x.language||'日文'}\n- 學習方式：${x.method||''}\n- 時間：${x.minutes||0} 分鐘\n\n### 學習內容\n${md(x.content||'')}\n\n### 今日學會的句子\n${md(x.learned||'')}\n\n### 遇到的困難\n${md(x.difficulty||'')}\n\n### 今日心得\n${md(x.reflection||'')}\n`).join('\n---\n\n')]);
+files.push(['Phrase-Bank.md','# Phrase Bank\n\n'+db.phrases.map(x=>`## ${x.japanese||''}\n\n- 假名：${x.kana||''}\n- 中文：${x.meaning||''}\n- 情境：${x.context||''}\n- 熟悉程度：${x.level||''}\n\n${x.notes||''}\n`).join('\n---\n\n')]);
+files.push(['Error-Log.md','# Error Log\n\n'+db.errors.map(x=>`## ${x.date||''}｜${x.category||''}\n\n- 原本表達：${x.original||''}\n- 正確表達：${x.correct||''}\n- 錯誤原因：${x.reason||''}\n- 狀態：${x.status||''}\n- 下次複習：${x.nextReview||'未設定'}\n`).join('\n---\n\n')]);
+files.push(['Weekly-Reviews.md','# Weekly Reviews\n\n'+db.reviews.map(x=>`## ${x.title||'每週回顧'}｜${x.date||''}\n\n### 這週真正學會了什麼？\n${x.learned||''}\n\n### 哪些句子已能自然說出？\n${x.mastered||''}\n\n### 重複發生的錯誤？\n${x.mistakes||''}\n\n### 下週最值得改善的一件事？\n${x.next||''}\n`).join('\n---\n\n')]);
+files.forEach(([name,content],i)=>setTimeout(()=>download(new Blob([content],{type:'text/markdown;charset=utf-8'}),name),i*250));toast('已匯出 5 份 Markdown 檔案')}
+function copySQL(){navigator.clipboard.writeText(document.getElementById('sqlText').textContent).then(()=>toast('SQL 已複製')).catch(()=>alert('請手動選取 SQL 複製'))}
+
+/* ---------- cloud ---------- */
+const SYNC_KEYS=['logs','phrases','errors','reviews','cards'];
+function cloudConfig(){try{return JSON.parse(localStorage.getItem(CFG)||'{}')}catch(e){return {}}}
+function saveSupabase(){let url=document.getElementById('sbUrl').value.trim(),key=document.getElementById('sbKey').value.trim();if(!url||!key){toast('請填入 URL 與 anon key');return}localStorage.setItem(CFG,JSON.stringify({url,key}));initSupabase();toast('連線設定已儲存')}
+function initSupabase(){let c=cloudConfig();if(c.url)document.getElementById('sbUrl').value=c.url;if(c.key)document.getElementById('sbKey').value=c.key;if(c.url&&c.key&&window.supabase){supabase=window.supabase.createClient(c.url,c.key);document.getElementById('cloudMessage').textContent='已載入 Supabase 設定，可以登入。';return true}return false}
+async function connectCloud(){if(!initSupabase()){toast('請先填入 Supabase 設定');return}try{let {error}=await supabase.from('language_records').select('id').limit(1);if(error)throw error;document.getElementById('cloudMessage').textContent='連線成功，資料表可正常存取。';toast('雲端連線成功')}catch(e){document.getElementById('cloudMessage').textContent='連線失敗：'+e.message}}
+async function authCloud(action){if(action==='logout'){if(supabase)await supabase.auth.signOut();session=null;updateAuth();toast('已登出');return}if(!initSupabase()){toast('請先設定 Supabase');return}let email=document.getElementById('sbEmail').value.trim(),password=document.getElementById('sbPassword').value;if(!email||!password){toast('請輸入電子郵件與密碼');return}try{let result=action==='signup'?await supabase.auth.signUp({email,password}):await supabase.auth.signInWithPassword({email,password});if(result.error)throw result.error;session=result.data.session;document.getElementById('cloudMessage').textContent=action==='signup'?'帳號建立完成。若專案要求 Email 確認，請先完成確認再登入。':'登入成功，正在同步資料…';if(session)await syncCloud();updateAuth()}catch(e){document.getElementById('cloudMessage').textContent='登入失敗：'+e.message}}
+function updateAuth(){let a=document.getElementById('authStatus');a.textContent=session?'☁ 雲端已登入':'本機模式';a.className='pill'+(session?' green':'');document.getElementById('syncLabel').textContent=session?'● 雲端帳號已登入':'● 僅儲存於此裝置'}
+async function syncCloud(){if(!supabase&&!initSupabase()){toast('請先設定 Supabase');return}if(!session){let r=await supabase.auth.getSession();session=r.data.session}if(!session){toast('請先登入雲端帳號');return}try{let {data,error}=await supabase.from('language_records').select('id,record_type,data,updated_at').eq('user_id',session.user.id);if(error)throw error;let remote={};SYNC_KEYS.forEach(k=>remote[k]=[]);(data||[]).forEach(r=>{if(remote[r.record_type])remote[r.record_type].push(r.data)});let localCount=SYNC_KEYS.reduce((s,k)=>s+db[k].length,0),remoteCount=SYNC_KEYS.reduce((s,k)=>s+remote[k].length,0);
+if(remoteCount===0&&localCount>0){await pushCloud();document.getElementById('cloudMessage').textContent='首次同步完成：已將本機資料上傳至雲端。'}
+else if(remoteCount>0){SYNC_KEYS.forEach(k=>{let m=new Map();[...remote[k],...db[k]].forEach(x=>m.set(x.id,x));db[k]=[...m.values()]});rq=[];persist();await pushCloud();document.getElementById('cloudMessage').textContent='同步完成。已合併本機與雲端紀錄；同 ID 項目以本機版本為準。'}
+else{document.getElementById('cloudMessage').textContent='雲端與本機目前沒有資料。'}updateAuth();toast('雲端同步完成')}catch(e){document.getElementById('cloudMessage').textContent='同步失敗：'+e.message}}
+async function pushCloud(){let rows=[];SYNC_KEYS.forEach(k=>db[k].forEach(x=>rows.push({id:x.id,user_id:session.user.id,record_type:k,data:x,updated_at:new Date().toISOString()})));for(let i=0;i<rows.length;i+=500){let {error}=await supabase.from('language_records').upsert(rows.slice(i,i+500),{onConflict:'user_id,id'});if(error)throw error}}
+async function restoreSession(){if(initSupabase()){try{let r=await supabase.auth.getSession();session=r.data.session;updateAuth();if(session)document.getElementById('cloudMessage').textContent='已恢復登入狀態，可按「手動同步」。'}catch(e){}}}
+
+renderAll();restoreSession();navigate((location.hash||'#dashboard').slice(1));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(rqDate&&rqDate!==today())rq=[];renderAll()}});
+</script>
+</body></html>
